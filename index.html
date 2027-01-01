@@ -1430,6 +1430,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .spotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
   .closing-cta {
     display: inline-flex;
     align-items: center;
@@ -1442,6 +1449,18 @@
     font-size: 0.9375rem;
     border-radius: var(--art-radius);
     transition: opacity 140ms ease;
+  }
+
+  .closing-cta--secondary {
+    background: var(--art-sheet);
+    color: var(--art-ink);
+    border: 1px solid var(--art-ink);
+  }
+
+  .closing-cta--secondary:hover {
+    background: var(--art-hover);
+    color: var(--art-hover-ink);
+    border-color: var(--art-action);
   }
 
   .closing-cta:hover {
@@ -1460,6 +1479,8 @@
       <a class="nav-link js-home-link" href="./" aria-current="page">Deployments &amp; Scorecard</a>
       <span class="nav-dash" aria-hidden="true"></span>
       <a class="nav-link" href="deep-dives.html">Deep Dives &amp; Analysis</a>
+      <span class="nav-dash" aria-hidden="true"></span>
+      <a class="nav-link js-3d-link" href="3d/">Kai Tak 3D Model</a>
     </nav>
   </div>
 
@@ -1688,7 +1709,10 @@
             <li><span class="key-num">02</span><span><strong>Steering</strong> — Multiple axles steer the rubber tyres through the curve so the articulated sections follow the path.</span></li>
             <li><span class="key-num">03</span><span><strong>Separation</strong> — The illustration compares a lane at street level with a dedicated paved deck above traffic. The deck and its supports are separate infrastructure choices.</span></li>
           </ol>
-          <a class="closing-cta" href="deep-dives.html?category=hk#library">Explore the Kai Tak debate →</a>
+          <div class="spotlight-actions">
+            <a class="closing-cta js-3d-link" href="3d/">Launch Kai Tak 3D Model →</a>
+            <a class="closing-cta closing-cta--secondary" href="deep-dives.html?category=hk#library">Explore the Kai Tak debate →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1935,6 +1959,9 @@
     document.getElementById("fileNotice").style.display = "block";
     document.querySelectorAll(".js-home-link").forEach((a) => {
       if (a.getAttribute("href") === "./") a.setAttribute("href", "index.html");
+    });
+    document.querySelectorAll(".js-3d-link").forEach((a) => {
+      if (a.getAttribute("href") === "3d/") a.setAttribute("href", "3d/index.html");
     });
   }
 

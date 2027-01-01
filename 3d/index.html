@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>啟德智慧綠色集體運輸系統 3D｜Kai Tak Smart and Green Mass Transit System</title>
+<meta name="description" content="啟德智慧綠色集體運輸系統三維模型：走線按憲報圖則繪製，疊加地政總署三維實景地圖">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b6e5f'/%3E%3Cpath d='M4 20h24M9 20v7M23 20v7' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BV4esFd-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dfcsiklq.css">
+<style>.site-back{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:#eae9de;border-bottom:1px solid #17242d33;font-size:12px;font-weight:600}.site-back a{color:#0b6e5f;text-decoration:none}.site-back a:hover{text-decoration:underline}.site-back .sep{opacity:.45;margin:0 4px}@media(max-width:820px){.site-back{padding:5px 10px;font-size:11.5px}}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="tags"></div>
+<div id="sides" hidden><span data-i="before"></span><span data-i="after"></span></div>
+<div id="wipe" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-a="wipeLabel" hidden><i></i></div>
+
+<header id="sheet">
+  <nav class="site-back" aria-label="CRRC ART Site Navigation"><span><a href="../">← CRRC ART Dossier</a><span class="sep">·</span><a href="../deep-dives.html">Deep Dives</a></span><span style="opacity:.7">3D Demo</span></nav>
+  <div class="ttl"><h1 data-i="title"></h1><button id="lang"></button></div>
+  <p class="sub" data-i="sub"></p>
+  <div class="acts"><button id="ba" aria-pressed="false" data-i="ba"></button><button id="tl" aria-expanded="false" aria-controls="time" data-i="tl"></button><button id="more" aria-expanded="false" aria-controls="info" data-i="more"></button></div>
+  <section id="info" hidden>
+    <button id="closeinfo" data-i="close"></button>
+    <h2 data-i="hFacts"></h2><dl id="facts"></dl>
+    <h2 data-i="hGuess"></h2><ul id="guess"></ul>
+    <h2 data-i="hNot"></h2><ul id="not"></ul>
+    <h2 data-i="hSrc"></h2><ul id="src"></ul>
+  </section>
+</header>
+
+<nav id="views"></nav>
+
+<section id="time" hidden>
+  <div class="head"><strong id="date"></strong><button id="play" aria-pressed="false"></button></div>
+  <div id="gantt"></div>
+  <input id="month" type="range" min="0" max="54" step="0.25" data-a="monthLabel">
+  <p data-i="prog"></p>
+</section>
+
+<div id="service"><span id="live"></span><span id="look" data-i="look"></span><button id="peak"></button><button id="rate"></button></div>
+<div id="load" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="status"></span><i></i></div>
+<p id="credit"><span data-i="credit"></span> <a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-visualisation-map-api" target="_blank" rel="noopener" data-i="source"></a></p>
+</body>
+</html>

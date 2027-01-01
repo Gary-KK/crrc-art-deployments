@@ -1003,6 +1003,8 @@
       <a class="nav-link js-home-link" href="./">Deployments &amp; Scorecard</a>
       <span class="nav-dash" aria-hidden="true"></span>
       <a class="nav-link" href="deep-dives.html" aria-current="page">Deep Dives &amp; Analysis</a>
+      <span class="nav-dash" aria-hidden="true"></span>
+      <a class="nav-link js-3d-link" href="3d/">Kai Tak 3D Model</a>
     </nav>
   </div>
 
@@ -1305,6 +1307,9 @@
       const href = a.getAttribute("href");
       if (href === "./") a.setAttribute("href", "index.html");
       else if (href.startsWith("./#")) a.setAttribute("href", "index.html" + href.slice(2));
+    });
+    document.querySelectorAll(".js-3d-link").forEach((a) => {
+      if (a.getAttribute("href") === "3d/") a.setAttribute("href", "3d/index.html");
     });
   }
 
