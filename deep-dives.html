@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRRC ART (智軌) — Deep Dives &amp; Analysis</title>
+<style>
+  :root {
+    --local-bg: #ffffff;
+    --local-fg: #171717;
+    --local-card: #f8f9fa;
+    --local-card-fg: #171717;
+    --local-muted: #f1f3f5;
+    --local-muted-fg: #5c6470;
+    --local-border: #e2e6ea;
+    --local-primary: #2563eb;
+    --local-primary-fg: #ffffff;
+    --local-accent: #eef2ff;
+    --local-accent-fg: #1e3a8a;
+    --local-radius: 10px;
+    --tag-crit-bg: rgba(217, 119, 6, 0.14);
+    --tag-crit-fg: #b45309;
+    --tag-hk-bg: rgba(220, 38, 38, 0.12);
+    --tag-hk-fg: #b91c1c;
+    --tag-tech-bg: rgba(37, 99, 235, 0.13);
+    --tag-tech-fg: #1d4ed8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --local-bg: #111317;
+      --local-fg: #f1f3f5;
+      --local-card: #1a1d24;
+      --local-card-fg: #f1f3f5;
+      --local-muted: #242833;
+      --local-muted-fg: #9aa3b2;
+      --local-border: #2c313d;
+      --local-primary: #60a5fa;
+      --local-primary-fg: #0b1120;
+      --local-accent: #1e293b;
+      --local-accent-fg: #e2e8f0;
+      --tag-crit-bg: rgba(251, 191, 36, 0.18);
+      --tag-crit-fg: #fbbf24;
+      --tag-hk-bg: rgba(248, 113, 113, 0.18);
+      --tag-hk-fg: #f87171;
+      --tag-tech-bg: rgba(96, 165, 250, 0.18);
+      --tag-tech-fg: #60a5fa;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, var(--local-bg));
+    color: var(--foreground, var(--local-fg));
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 20px 44px;
+  }
+
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border, var(--local-border));
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border, var(--local-border));
+    background: var(--card, var(--local-card));
+    color: var(--card-foreground, var(--local-card-fg));
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+
+  .nav-link.active {
+    background: var(--primary, var(--local-primary));
+    color: var(--primary-foreground, var(--local-primary-fg));
+    border-color: var(--primary, var(--local-primary));
+  }
+
+  .header {
+    padding: 4px 0 16px;
+    border-bottom: 1px solid var(--border, var(--local-border));
+    margin-bottom: 18px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+
+  .stat-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--muted, var(--local-muted));
+    color: var(--foreground, var(--local-fg));
+    font-weight: 500;
+  }
+
+  .notice {
+    display: none;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: var(--radius, var(--local-radius));
+    background: var(--muted, var(--local-muted));
+    border: 1px solid var(--border, var(--local-border));
+    font-size: 0.83rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .notice code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--background, var(--local-bg));
+    color: var(--foreground, var(--local-fg));
+  }
+
+  .themes-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .theme-card {
+    background: var(--card, var(--local-card));
+    border: 1px solid var(--border, var(--local-border));
+    border-radius: var(--radius, var(--local-radius));
+    padding: 12px 14px;
+  }
+
+  .theme-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  .theme-desc {
+    margin: 0;
+    font-size: 0.79rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    line-height: 1.45;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border, var(--local-border));
+    background: var(--card, var(--local-card));
+    color: var(--card-foreground, var(--local-card-fg));
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+
+  .filter-btn.active {
+    background: var(--primary, var(--local-primary));
+    color: var(--primary-foreground, var(--local-primary-fg));
+    border-color: var(--primary, var(--local-primary));
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 460px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card, var(--local-card));
+    color: var(--card-foreground, var(--local-card-fg));
+    border: 1px solid var(--border, var(--local-border));
+    border-radius: var(--radius, var(--local-radius));
+    padding: 16px;
+    gap: 11px;
+  }
+
+  .card.hidden {
+    display: none;
+  }
+
+  .card-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge-critique {
+    background: var(--tag-crit-bg);
+    color: var(--tag-crit-fg);
+  }
+
+  .badge-hk {
+    background: var(--tag-hk-bg);
+    color: var(--tag-hk-fg);
+  }
+
+  .badge-tech {
+    background: var(--tag-tech-bg);
+    color: var(--tag-tech-fg);
+  }
+
+  .meta-pill {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    background: var(--muted, var(--local-muted));
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vid-heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .takeaway {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    line-height: 1.48;
+  }
+
+  .player-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius, var(--local-radius)) - 3px);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--border, var(--local-border));
+    margin-top: auto;
+  }
+
+  .player-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .channel-name {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .yt-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 0.77rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--secondary, var(--local-muted));
+    color: var(--secondary-foreground, var(--local-fg));
+    border: 1px solid var(--border, var(--local-border));
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .yt-link:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav" aria-label="Pages">
+    <a class="nav-link" href="./">Deployments &amp; Scorecard</a>
+    <a class="nav-link active" href="deep-dives.html">Deep Dives &amp; Analysis</a>
+  </nav>
+
+  <header class="header">
+    <div class="header-top">
+      <h1>CRRC ART (智軌) — Deep Dives &amp; Analysis</h1>
+      <div class="stats">
+        <span class="stat-pill">9 Analytical Videos</span>
+        <span class="stat-pill">EN &amp; Cantonese</span>
+      </div>
+    </div>
+    <p class="subtitle">
+      Engineering critiques, Hong Kong / Kai Tak policy &amp; tender breakdowns, and industry hardware walkthroughs examining whether trackless trams deliver on their promise.
+    </p>
+  </header>
+
+  <div id="fileNotice" class="notice">
+    <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). Click <strong>YouTube ↗</strong> on any card or serve locally with <code>python3 -m http.server</code>.
+  </div>
+
+  <section class="themes-box" aria-label="Core themes across the videos">
+    <div class="theme-card">
+      <div class="theme-title">1. "Gadgetbahn" vs. Open BRT</div>
+      <p class="theme-desc">Critics argue ART is an optically guided bi-articulated e-bus with proprietary vendor lock-in, whereas standard BRT achieves similar capacity cheaper.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-title">2. Pavement Rutting &amp; 12–15 Yr Life</div>
+      <p class="theme-desc">Exact wheel-path tracking concentrates heavy loads on asphalt/concrete, while automotive suspension &amp; batteries wear out 2–3× faster than steel rail.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-title">3. Right-of-Way Is Everything</div>
+      <p class="theme-desc">Street-level ART stuck at red lights underperforms (Zhuzhou/Xi’an); dedicated corridors &amp; signal priority (Yibin) or elevated viaducts (Kai Tak) make or break it.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-title">4. Hong Kong’s Kai Tak Trade-Off</div>
+      <p class="theme-desc">SHKP + KMB’s HK$3.3B TOD deal breaks MTR’s monopoly and gets built by 2031—using a flat viaduct that can still be converted to e-BRT decades later.</p>
+    </div>
+  </section>
+
+  <div class="filters" role="tablist" aria-label="Filter deep dives">
+    <button class="filter-btn active" data-filter="all">All (9)</button>
+    <button class="filter-btn" data-filter="critique">Engineering &amp; Critiques (3)</button>
+    <button class="filter-btn" data-filter="hk">Hong Kong &amp; Kai Tak (4)</button>
+    <button class="filter-btn" data-filter="tech">Industry &amp; Hardware (2)</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<script>
+  const VIDEOS = [
+    {
+      category: "critique",
+      categoryLabel: "Engineering & Critique",
+      lang: "EN",
+      duration: "14:52",
+      id: "RjKG0Lw1uFc",
+      title: "Trackless Trams: Yet Another Gadgetbahn",
+      channel: "RMTransit",
+      takeaway: "Classic transit-planning critique dissecting rubber-tyre rutting, axle loads, vendor lock-in, and why standard BRT or steel-rail LRT usually outperform trackless trams."
+    },
+    {
+      category: "critique",
+      categoryLabel: "Engineering & Critique",
+      lang: "EN",
+      duration: "15:23",
+      id: "V0rJHuV2Hp0",
+      title: "What's the Point of Trackless Trams?",
+      channel: "City for All",
+      takeaway: "Balanced analytical look at what problem ART tries to solve, where its cost pitch holds up or falls apart, and why cities still gravitate toward it politically."
+    },
+    {
+      category: "critique",
+      categoryLabel: "Field Review",
+      lang: "EN",
+      duration: "8:25",
+      id: "pBmmSkOsqmk",
+      title: "What Is This!? A Glorified Bus Rapid Transit? ART in Yibin (2025)",
+      channel: "Timosha21",
+      takeaway: "On-the-ground field analysis riding Yibin’s mature network—assessing boarding design, green-wave priority, ride comfort, and how it compares to regular BRT."
+    },
+    {
+      category: "hk",
+      categoryLabel: "Hong Kong & Kai Tak",
+      lang: "EN",
+      duration: "7:46",
+      id: "P4PA1NJTFN8",
+      title: "Hong Kong's Trackless Train, Explained: Train or Bus?",
+      channel: "Signal & Steel",
+      takeaway: "Examines Hong Kong’s decision to select CRRC ART for Kai Tak, breaking down whether it operates more like a train or a bus in dense urban environments."
+    },
+    {
+      category: "hk",
+      categoryLabel: "Hong Kong & Kai Tak",
+      lang: "粵語",
+      duration: "5:28",
+      id: "bZ3FqZ4nmFQ",
+      title: "《城事解碼》EP01｜啟德智軌｜冇路軌點轉彎？",
+      channel: "城事解碼",
+      takeaway: "Visual engineering explainer of how Kai Tak’s trackless ART steers around curves using multi-axle optical guidance and how it fits onto the former runway."
+    },
+    {
+      category: "hk",
+      categoryLabel: "Hong Kong & Kai Tak",
+      lang: "粵語",
+      duration: "11:58",
+      id: "1AJnY-oNkvE",
+      title: "直擊四川宜賓智軌及工廠：香港引入可行嗎？",
+      channel: "項明生 James Hong",
+      takeaway: "On-site visit to Yibin’s ART lines and CRRC production base specifically evaluating the practical feasibility of introducing the system to Hong Kong."
+    },
+    {
+      category: "hk",
+      categoryLabel: "Hong Kong & Kai Tak",
+      lang: "粵語",
+      duration: "2:10:35",
+      id: "uujmFNh5nv4",
+      title: "啟德智慧綠色集運招標破常規！新地、載通33億奪標！",
+      channel: "D100 Radio",
+      takeaway: "Long-form political-economy and finance discussion on the HK$3.3B SHKP + KMB tender, breaking MTR’s rail monopoly, and whether the TOD model scales to Northern Metropolis."
+    },
+    {
+      category: "tech",
+      categoryLabel: "Industry & Tech",
+      lang: "EN",
+      duration: "8:44",
+      id: "cRF8sz5HC6U",
+      title: "How An Autonomous Train-Bus Hybrid Could Transform City Transit",
+      channel: "CNBC",
+      takeaway: "Mainstream business and technology overview exploring CRRC’s cost-saving pitch, global test deployments, and why emerging transit markets are testing ART."
+    },
+    {
+      category: "tech",
+      categoryLabel: "Hardware Walkthrough",
+      lang: "EN",
+      duration: "3:59",
+      id: "JPTezZCK7o4",
+      title: "In-Depth Look at CRRC ART 2.0 at InnoTrans 2024",
+      channel: "CRRC Corporation Ltd.",
+      takeaway: "Official hardware tour of CRRC’s second-generation ART 2.0 vehicle showcased in Berlin—highlighting updated cab tech, propulsion options, and modular interior."
+    }
+  ];
+
+  if (window.location.protocol === "file:") {
+    document.getElementById("fileNotice").style.display = "block";
+  }
+
+  function badgeClass(cat) {
+    if (cat === "critique") return "badge-critique";
+    if (cat === "hk") return "badge-hk";
+    return "badge-tech";
+  }
+
+  const grid = document.getElementById("grid");
+
+  VIDEOS.forEach((v) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.dataset.category = v.category;
+
+    card.innerHTML = `
+      <div class="card-meta-top">
+        <span class="badge ${badgeClass(v.category)}">${v.categoryLabel}</span>
+        <span class="meta-pill">${v.lang} · ${v.duration}</span>
+      </div>
+      <h2 class="vid-heading">${v.title}</h2>
+      <p class="takeaway">${v.takeaway}</p>
+      <div class="player-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0"
+          title="${v.title.replace(/"/g, "&quot;")}"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-foot">
+        <span class="channel-name">${v.channel}</span>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+          YouTube ↗
+        </a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".card").forEach((card) => {
+        card.classList.toggle("hidden", f !== "all" && card.dataset.category !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
