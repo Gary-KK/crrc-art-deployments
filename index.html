@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRRC ART (智軌) — Global Deployments Video Showcase</title>
+<style>
+  :root {
+    --local-bg: #ffffff;
+    --local-fg: #171717;
+    --local-card: #f8f9fa;
+    --local-card-fg: #171717;
+    --local-muted: #f1f3f5;
+    --local-muted-fg: #5c6470;
+    --local-border: #e2e6ea;
+    --local-primary: #2563eb;
+    --local-primary-fg: #ffffff;
+    --local-accent: #eef2ff;
+    --local-accent-fg: #1e3a8a;
+    --local-radius: 10px;
+    --status-op-bg: rgba(22, 163, 74, 0.14);
+    --status-op-fg: #15803d;
+    --status-test-bg: rgba(37, 99, 235, 0.14);
+    --status-test-fg: #1d4ed8;
+    --status-susp-bg: rgba(217, 119, 6, 0.15);
+    --status-susp-fg: #b45309;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --local-bg: #111317;
+      --local-fg: #f1f3f5;
+      --local-card: #1a1d24;
+      --local-card-fg: #f1f3f5;
+      --local-muted: #242833;
+      --local-muted-fg: #9aa3b2;
+      --local-border: #2c313d;
+      --local-primary: #60a5fa;
+      --local-primary-fg: #0b1120;
+      --local-accent: #1e293b;
+      --local-accent-fg: #e2e8f0;
+      --status-op-bg: rgba(34, 197, 94, 0.18);
+      --status-op-fg: #4ade80;
+      --status-test-bg: rgba(96, 165, 250, 0.18);
+      --status-test-fg: #60a5fa;
+      --status-susp-bg: rgba(251, 191, 36, 0.18);
+      --status-susp-fg: #fbbf24;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, var(--local-bg));
+    color: var(--foreground, var(--local-fg));
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+  }
+
+  .header {
+    padding: 4px 0 16px;
+    border-bottom: 1px solid var(--border, var(--local-border));
+    margin-bottom: 16px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .stat-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--muted, var(--local-muted));
+    color: var(--foreground, var(--local-fg));
+    font-weight: 500;
+  }
+
+  .notice {
+    display: none;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: var(--radius, var(--local-radius));
+    background: var(--muted, var(--local-muted));
+    border: 1px solid var(--border, var(--local-border));
+    font-size: 0.83rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .notice code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--background, var(--local-bg));
+    color: var(--foreground, var(--local-fg));
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border, var(--local-border));
+    background: var(--card, var(--local-card));
+    color: var(--card-foreground, var(--local-card-fg));
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+
+  .filter-btn.active {
+    background: var(--primary, var(--local-primary));
+    color: var(--primary-foreground, var(--local-primary-fg));
+    border-color: var(--primary, var(--local-primary));
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card, var(--local-card));
+    color: var(--card-foreground, var(--local-card-fg));
+    border: 1px solid var(--border, var(--local-border));
+    border-radius: var(--radius, var(--local-radius));
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .card.hidden {
+    display: none;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .city {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .region-label {
+    font-size: 0.78rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    margin-top: 2px;
+  }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge-operating {
+    background: var(--status-op-bg);
+    color: var(--status-op-fg);
+  }
+
+  .badge-testing {
+    background: var(--status-test-bg);
+    color: var(--status-test-fg);
+  }
+
+  .badge-suspended {
+    background: var(--status-susp-bg);
+    color: var(--status-susp-fg);
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, var(--local-border));
+    background: transparent;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+
+  .tab-btn.active {
+    background: var(--secondary, var(--local-muted));
+    color: var(--secondary-foreground, var(--local-fg));
+    border-color: var(--primary, var(--local-primary));
+    font-weight: 600;
+  }
+
+  .player-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius, var(--local-radius)) - 3px);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--border, var(--local-border));
+  }
+
+  .player-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+
+  .vid-meta {
+    min-width: 0;
+  }
+
+  .vid-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vid-channel {
+    font-size: 0.75rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .yt-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--secondary, var(--local-muted));
+    color: var(--secondary-foreground, var(--local-fg));
+    border: 1px solid var(--border, var(--local-border));
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .yt-link:hover {
+    background: var(--accent, var(--local-accent));
+    color: var(--accent-foreground, var(--local-accent-fg));
+  }
+
+  .footer-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius, var(--local-radius));
+    background: var(--muted, var(--local-muted));
+    font-size: 0.83rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .footer-note strong {
+    color: var(--foreground, var(--local-fg));
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header-top">
+      <h1>CRRC ART (智軌) — Global Deployments</h1>
+      <div class="stats">
+        <span class="stat-pill">8 Locations</span>
+        <span class="stat-pill">13 Embedded Videos</span>
+      </div>
+    </div>
+    <p class="subtitle">
+      Trackless rubber-tyred Autonomous Rail Rapid Transit systems operating or rolling out worldwide — the same CRRC platform selected for Hong Kong’s Kai Tak Smart and Green Mass Transit System.
+    </p>
+  </header>
+
+  <div id="fileNotice" class="notice">
+    <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). If a player doesn’t load, click <strong>YouTube ↗</strong> on any card or serve this folder locally with <code>python3 -m http.server</code>.
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filter deployments">
+    <button class="filter-btn active" data-filter="all">All (8)</button>
+    <button class="filter-btn" data-filter="china">Mainland China (5)</button>
+    <button class="filter-btn" data-filter="intl">International (3)</button>
+    <button class="filter-btn" data-filter="operating">Operating (5)</button>
+    <button class="filter-btn" data-filter="testing">Testing / Rollout (1)</button>
+    <button class="filter-btn" data-filter="suspended">Suspended (2)</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="footer-note">
+    <strong>Note on Hong Kong (Kai Tak):</strong> Unlike almost all of the street-level systems shown above, the Kai Tak Smart and Green Mass Transit System (awarded Dec 2026, targeting 2031) will run CRRC’s ART vehicles on a fully <strong>dedicated elevated viaduct</strong> between Kai Tak MTR Station and the Kai Tak Cruise Terminal.
+  </section>
+</div>
+
+<script>
+  const LOCATIONS = [
+    {
+      city: "Yibin, Sichuan (宜賓)",
+      region: "china",
+      regionLabel: "Mainland China · First Full Commercial Network",
+      status: "operating",
+      statusLabel: "Operating",
+      desc: "The largest and most mature ART network in service, operating multiple commercial routes since late 2018.",
+      videos: [
+        {
+          label: "Ride & Street Footage",
+          id: "DWU-XMzgwCE",
+          title: "Autonomous Rail Rapid Transit: Bus-Tram in Yibin (2025)",
+          channel: "Timosha21"
+        },
+        {
+          label: "Critical Transit Review",
+          id: "pBmmSkOsqmk",
+          title: "What Is This!? A Glorified BRT? ART in Yibin (2025)",
+          channel: "Timosha21"
+        }
+      ]
+    },
+    {
+      city: "Zhuzhou, Hunan (株洲)",
+      region: "china",
+      regionLabel: "Mainland China · Birthplace of ART",
+      status: "operating",
+      statusLabel: "Operating",
+      desc: "Home to CRRC Zhuzhou Institute where ART was developed; operates multi-line urban corridors such as A1 and A2.",
+      videos: [
+        {
+          label: "Zhuzhou Street Footage",
+          id: "UhFqU8XdhmE",
+          title: "实拍中车智轨列车ART，株洲首条智能轨道交通系统",
+          channel: "军宝"
+        },
+        {
+          label: "Engineering Breakdown",
+          id: "Sqzt_oRnMcA",
+          title: "China’s Trackless Train Could Change How Cities Move",
+          channel: "Prime Insights"
+        }
+      ]
+    },
+    {
+      city: "Suzhou / Wujiang, Jiangsu (蘇州吳江)",
+      region: "china",
+      regionLabel: "Mainland China · Metro-to-Scenic Shuttle",
+      status: "operating",
+      statusLabel: "Operating",
+      desc: "Wujiang T1 demonstration line (~5.1 km) bridging Suzhou Metro Line 4 (Tongli Station) to Tongli Ancient Town.",
+      videos: [
+        {
+          label: "Line T1 Operation",
+          id: "XEYf8vSmY9c",
+          title: "苏州智轨同里地铁站-同里景区运行视频",
+          channel: "chlorane5000mol"
+        }
+      ]
+    },
+    {
+      city: "Abu Dhabi, UAE",
+      region: "intl",
+      regionLabel: "International · Desert-Adapted Fleet",
+      status: "operating",
+      statusLabel: "Operating",
+      desc: "Customized for extreme heat, humidity, and sand; deployed on Abu Dhabi Island and Yas Island corridors.",
+      videos: [
+        {
+          label: "Ride & Station Tour",
+          id: "r2JQ2d-eBXc",
+          title: "Abu Dhabi Tram | The Autonomous Rapid Transit (ART)",
+          channel: "NowHereBlow"
+        }
+      ]
+    },
+    {
+      city: "Campeche, Mexico (Tren Ligero)",
+      region: "intl",
+      regionLabel: "International · Latin America’s First DRT/ART",
+      status: "operating",
+      statusLabel: "Operating",
+      desc: "Opened July 2025 (~15 km, 14 stations), linking Campeche’s Historic Center, Airport, and Tren Maya station.",
+      videos: [
+        {
+          label: "Full Route Walkthrough",
+          id: "se0sh3yNgho",
+          title: "¡Conoce el NUEVO Tren Ligero DRT de CAMPECHE! Recorrido COMPLETO",
+          channel: "SNT: Movilidad Urbana"
+        },
+        {
+          label: "Official CRRC Launch",
+          id: "-FwrfabnShM",
+          title: "CRRC’s DRT Begins Commercial Operation in Campeche, Mexico",
+          channel: "CRRC Corporation Ltd."
+        }
+      ]
+    },
+    {
+      city: "Kuching, Sarawak, Malaysia (KUTS)",
+      region: "intl",
+      regionLabel: "International · Hydrogen-Powered ART",
+      status: "testing",
+      statusLabel: "Testing & Rollout",
+      desc: "World’s first hydrogen fuel-cell ART network (~70 km across 3 lines); prototype & production units in testing.",
+      videos: [
+        {
+          label: "Vehicle Arrival & Update",
+          id: "_rP8I772IwQ",
+          title: "KUCHING ART IS HERE! First Vehicle Arrives",
+          channel: "Saldez Channel"
+        },
+        {
+          label: "Hydrogen KUTS Overview",
+          id: "Ylf6UcOsaXQ",
+          title: "Kuching is Quietly Leading The World 1st Hydrogen ART!",
+          channel: "SCM Southern Corridor Malaysia"
+        }
+      ]
+    },
+    {
+      city: "Harbin, Heilongjiang (哈爾濱)",
+      region: "china",
+      regionLabel: "Mainland China · Cold-Weather Deployment",
+      status: "suspended",
+      statusLabel: "Suspended",
+      desc: "Demonstrated sub-zero ice/snow ART operations in Northern China; later faced operational suspensions.",
+      videos: [
+        {
+          label: "Winter Passenger Run",
+          id: "P97ec6cGKlA",
+          title: "中国北疆首列“智轨”电车在哈尔滨市载客运行",
+          channel: "中国新闻社"
+        },
+        {
+          label: "5G Autonomous Clip",
+          id: "u50lUb-iXxM",
+          title: "5G+無人駕駛「智軌電車」亮相哈爾濱",
+          channel: "dotdotnews點新聞"
+        }
+      ]
+    },
+    {
+      city: "Xi'an / Xixian New Area, Shaanxi (西安)",
+      region: "china",
+      regionLabel: "Mainland China · Northwest First ART Line",
+      status: "suspended",
+      statusLabel: "Suspended",
+      desc: "Opened March 2023 linking Metro Line 5 to Kunming Lake; later reported suspended due to low ridership.",
+      videos: [
+        {
+          label: "Opening Day 4K Ride",
+          id: "RrUcMeqIrFo",
+          title: "4K 西北地區首條智軌開通，亮相西安 | The first smart rail opens in Xi'an",
+          channel: "China Xi'an WalkingTour"
+        }
+      ]
+    }
+  ];
+
+  if (window.location.protocol === "file:") {
+    document.getElementById("fileNotice").style.display = "block";
+  }
+
+  const grid = document.getElementById("grid");
+
+  function embedUrl(id) {
+    return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+  }
+
+  function watchUrl(id) {
+    return `https://www.youtube.com/watch?v=${id}`;
+  }
+
+  LOCATIONS.forEach((loc) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.dataset.region = loc.region;
+    card.dataset.status = loc.status;
+
+    const first = loc.videos[0];
+    const badgeClass =
+      loc.status === "operating" ? "badge-operating" :
+      loc.status === "testing" ? "badge-testing" : "badge-suspended";
+
+    const tabsHtml = loc.videos.length > 1
+      ? `<div class="tabs" role="tablist">
+          ${loc.videos.map((v, vi) => `
+            <button class="tab-btn ${vi === 0 ? "active" : ""}" data-vid-idx="${vi}" type="button">
+              ${v.label}
+            </button>
+          `).join("")}
+        </div>`
+      : "";
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div>
+          <h2 class="city">${loc.city}</h2>
+          <div class="region-label">${loc.regionLabel}</div>
+        </div>
+        <span class="badge ${badgeClass}">${loc.statusLabel}</span>
+      </div>
+      <p class="desc">${loc.desc}</p>
+      ${tabsHtml}
+      <div class="player-wrap">
+        <iframe
+          src="${embedUrl(first.id)}"
+          title="${first.title.replace(/"/g, "&quot;")}"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-foot">
+        <div class="vid-meta">
+          <div class="vid-title">${first.title}</div>
+          <div class="vid-channel">${first.channel}</div>
+        </div>
+        <a class="yt-link" href="${watchUrl(first.id)}" target="_blank" rel="noopener noreferrer">
+          YouTube ↗
+        </a>
+      </div>
+    `;
+
+    if (loc.videos.length > 1) {
+      const buttons = card.querySelectorAll(".tab-btn");
+      const iframe = card.querySelector("iframe");
+      const titleEl = card.querySelector(".vid-title");
+      const channelEl = card.querySelector(".vid-channel");
+      const linkEl = card.querySelector(".yt-link");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = loc.videos[Number(btn.dataset.vidIdx)];
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          iframe.src = embedUrl(v.id);
+          iframe.title = v.title;
+          titleEl.textContent = v.title;
+          channelEl.textContent = v.channel;
+          linkEl.href = watchUrl(v.id);
+        });
+      });
+    }
+
+    grid.appendChild(card);
+  });
+
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".card").forEach((card) => {
+        const match =
+          f === "all" ||
+          card.dataset.region === f ||
+          card.dataset.status === f;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+</script>
+</body>
+</html>
