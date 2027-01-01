@@ -4,51 +4,51 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CRRC ART (智軌) — Deep Dives &amp; Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" />
 <style>
   :root {
-    --local-bg: #ffffff;
-    --local-fg: #171717;
-    --local-card: #f8f9fa;
-    --local-card-fg: #171717;
-    --local-muted: #f1f3f5;
-    --local-muted-fg: #5c6470;
-    --local-border: #e2e6ea;
-    --local-primary: #2563eb;
-    --local-primary-fg: #ffffff;
-    --local-accent: #eef2ff;
-    --local-accent-fg: #1e3a8a;
-    --local-radius: 10px;
-    --tag-crit-bg: rgba(217, 119, 6, 0.14);
-    --tag-crit-fg: #b45309;
-    --tag-hk-bg: rgba(220, 38, 38, 0.12);
-    --tag-hk-fg: #b91c1c;
-    --tag-tech-bg: rgba(37, 99, 235, 0.13);
-    --tag-tech-fg: #1d4ed8;
+    --local-bg: #F7F4EC;
+    --local-fg: #182D33;
+    --local-card: #FFFDF7;
+    --local-card-fg: #182D33;
+    --local-muted: #EAE9DE;
+    --local-muted-fg: #516166;
+    --local-border: #CDCFC3;
+    --local-primary: #00635D;
+    --local-primary-fg: #FFFFFF;
+    --local-accent: #E0F0E9;
+    --local-accent-fg: #00635D;
+    --local-radius: 6px;
+    --art-copper: #9B412A;
+    --art-amber: #845305;
+    --art-blue: #2B5687;
+    --art-red: #973B3B;
+    --gutter: clamp(16px, 4vw, 56px);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --local-bg: #111317;
-      --local-fg: #f1f3f5;
-      --local-card: #1a1d24;
-      --local-card-fg: #f1f3f5;
-      --local-muted: #242833;
-      --local-muted-fg: #9aa3b2;
-      --local-border: #2c313d;
-      --local-primary: #60a5fa;
-      --local-primary-fg: #0b1120;
-      --local-accent: #1e293b;
-      --local-accent-fg: #e2e8f0;
-      --tag-crit-bg: rgba(251, 191, 36, 0.18);
-      --tag-crit-fg: #fbbf24;
-      --tag-hk-bg: rgba(248, 113, 113, 0.18);
-      --tag-hk-fg: #f87171;
-      --tag-tech-bg: rgba(96, 165, 250, 0.18);
-      --tag-tech-fg: #60a5fa;
+      --local-bg: #101B20;
+      --local-fg: #F4F0E6;
+      --local-card: #17262B;
+      --local-card-fg: #F4F0E6;
+      --local-muted: #203239;
+      --local-muted-fg: #ABBDBE;
+      --local-border: #3C545A;
+      --local-primary: #79DBCB;
+      --local-primary-fg: #102420;
+      --local-accent: #173F3C;
+      --local-accent-fg: #79DBCB;
+      --art-copper: #FFA487;
+      --art-amber: #EFC579;
+      --art-blue: #9BC6FC;
+      --art-red: #FFA3A4;
     }
   }
 
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
   }
 
@@ -57,264 +57,494 @@
     padding: 0;
     background: var(--background, var(--local-bg));
     color: var(--foreground, var(--local-fg));
-    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif);
-    line-height: 1.5;
+    font-family: var(--font-sans, "IBM Plex Sans", system-ui), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-size: 16px;
+    line-height: 1.5625;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   .container {
-    max-width: 1320px;
+    --art-paper: var(--background, var(--local-bg));
+    --art-ink: var(--foreground, var(--local-fg));
+    --art-sheet: var(--card, var(--local-card));
+    --art-sheet-ink: var(--card-foreground, var(--local-card-fg));
+    --art-wash: var(--muted, var(--local-muted));
+    --art-caption: var(--muted-foreground, var(--local-muted-fg));
+    --art-rule: var(--border, var(--local-border));
+    --art-action: var(--primary, var(--local-primary));
+    --art-action-ink: var(--primary-foreground, var(--local-primary-fg));
+    --art-hover: var(--accent, var(--local-accent));
+    --art-hover-ink: var(--accent-foreground, var(--local-accent-fg));
+    --art-secondary: var(--secondary, var(--local-muted));
+    --art-secondary-ink: var(--secondary-foreground, var(--local-fg));
+    --art-radius: var(--radius, var(--local-radius));
+    --rating-high: var(--art-action);
+    --rating-mid: var(--art-amber);
+    --rating-pre: var(--art-blue);
+    --rating-low: var(--art-red);
+    --status-op-fg: var(--rating-high);
+    --status-test-fg: var(--rating-pre);
+    --status-susp-fg: var(--rating-low);
+    --tag-crit-fg: var(--art-amber);
+    --tag-hk-fg: var(--art-copper);
+    --tag-tech-fg: var(--art-blue);
+    --status-op-bg: transparent;
+    --status-test-bg: transparent;
+    --status-susp-bg: transparent;
+    --tag-crit-bg: transparent;
+    --tag-hk-bg: transparent;
+    --tag-tech-bg: transparent;
+
+    width: min(1320px, 100% - 2 * var(--gutter));
     margin: 0 auto;
-    padding: 24px 20px 44px;
+    padding: 0 0 64px;
+    color: var(--art-ink);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--art-action);
+    color: var(--art-action-ink);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border-radius: var(--art-radius);
+  }
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--art-action);
+    outline-offset: 3px;
+  }
+
+  /* Masthead rail */
+  .masthead {
+    min-height: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--art-rule);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--art-ink);
+    font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+  }
+
+  .wordmark-cjk {
+    font-family: "Songti TC", "Noto Serif TC", "PingFang TC", serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--art-copper);
   }
 
   .top-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border, var(--local-border));
+    gap: 8px 16px;
+  }
+
+  .nav-dash {
+    width: 28px;
+    height: 0;
+    border-top: 2px dashed var(--art-rule);
+    flex-shrink: 0;
   }
 
   .nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    min-height: 44px;
+    padding: 8px 4px;
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    padding: 6px 13px;
-    border-radius: 8px;
-    border: 1px solid var(--border, var(--local-border));
-    background: var(--card, var(--local-card));
-    color: var(--card-foreground, var(--local-card-fg));
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    color: var(--art-caption);
+    transition: color 140ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--art-action);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 160ms ease-out;
   }
 
   .nav-link:hover {
-    background: var(--accent, var(--local-accent));
-    color: var(--accent-foreground, var(--local-accent-fg));
+    color: var(--art-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .nav-link.active {
-    background: var(--primary, var(--local-primary));
-    color: var(--primary-foreground, var(--local-primary-fg));
-    border-color: var(--primary, var(--local-primary));
+  .nav-link[aria-current="page"] {
+    color: var(--art-ink);
   }
 
-  .header {
-    padding: 4px 0 16px;
-    border-bottom: 1px solid var(--border, var(--local-border));
-    margin-bottom: 18px;
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 
-  .header-top {
+  /* Hero */
+  .hero-band {
+    margin-top: 20px;
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: #FFFFFF;
+    background: #08191F;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .hero--runway {
+    min-height: clamp(400px, 40vw, 550px);
+    --pos: 74% 56%;
+    --veil: linear-gradient(90deg, rgba(6, 22, 29, 0.94), rgba(6, 22, 29, 0.80) 43%, rgba(6, 22, 29, 0.16) 72%, rgba(6, 22, 29, 0.04));
+  }
+
+  .hero--study {
+    min-height: clamp(350px, 34vw, 495px);
+    --pos: 76% 48%;
+    --veil: linear-gradient(90deg, rgba(5, 17, 25, 0.96), rgba(5, 17, 25, 0.82) 43%, rgba(5, 17, 25, 0.21) 75%, rgba(5, 17, 25, 0.10));
+  }
+
+  .hero__art,
+  .hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__art {
+    object-fit: cover;
+    object-position: var(--pos);
+    z-index: -2;
+  }
+
+  .hero::before {
+    content: "";
+    background: var(--veil);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero__copy {
+    width: 45%;
+    padding: clamp(24px, 3vw, 48px) 0 clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px);
+  }
+
+  .kicker {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
+  }
+
+  .hero .kicker {
+    color: #FFA487;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: #FFFFFF;
+  }
+
+  .hero h1 .cjk {
+    letter-spacing: 0;
+    font-family: "Songti TC", "Noto Serif TC", serif;
+    font-weight: 600;
+  }
+
+  .hero__standfirst {
+    margin: 14px 0 0;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.45;
+    color: rgba(244, 240, 230, 0.92);
+    max-width: 38ch;
+  }
+
+  .hero__jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 14px;
+    color: #79DBCB;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .hero__jump:hover {
+    color: #FFFFFF;
+  }
+
+  .hero__caption {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px 16px;
+    gap: 6px 16px;
+    padding: 10px 16px;
+    background: var(--art-wash);
+    color: var(--art-caption);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--art-rule);
   }
 
-  h1 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  .concept-tag {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--art-copper);
+    margin-right: 8px;
   }
 
-  .subtitle {
-    margin: 6px 0 0;
-    font-size: 0.92rem;
-    color: var(--muted-foreground, var(--local-muted-fg));
-  }
-
-  .stats {
+  .intro-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 20px 0 24px;
+    border-bottom: 1px solid var(--art-rule);
+  }
+
+  .intro-copy {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.56;
+    color: var(--art-ink);
+    max-width: 78ch;
+  }
+
+  .intro-meta {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.78rem;
+    color: var(--art-caption);
+    white-space: nowrap;
   }
 
-  .stat-pill {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--muted, var(--local-muted));
-    color: var(--foreground, var(--local-fg));
-    font-weight: 500;
-  }
-
+  /* Notice */
   .notice {
     display: none;
-    margin-bottom: 14px;
-    padding: 10px 14px;
-    border-radius: var(--radius, var(--local-radius));
-    background: var(--muted, var(--local-muted));
-    border: 1px solid var(--border, var(--local-border));
-    font-size: 0.83rem;
-    color: var(--muted-foreground, var(--local-muted-fg));
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--art-copper);
+    background: var(--art-wash);
+    font-size: 0.875rem;
+    color: var(--art-ink);
   }
 
   .notice code {
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.8rem;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.8125rem;
     padding: 1px 5px;
-    border-radius: 4px;
-    background: var(--background, var(--local-bg));
-    color: var(--foreground, var(--local-fg));
+    background: var(--art-sheet);
+    border: 1px solid var(--art-rule);
+    border-radius: 3px;
   }
 
-  .themes-box {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
+  /* Section chrome */
+  .feature-section {
+    margin-top: 56px;
+    scroll-margin-block-start: 16px;
   }
 
-  .theme-card {
-    background: var(--card, var(--local-card));
-    border: 1px solid var(--border, var(--local-border));
-    border-radius: var(--radius, var(--local-radius));
-    padding: 12px 14px;
+  .feature-section--closing {
+    margin-top: 72px;
   }
 
-  .theme-title {
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin: 0 0 4px;
+  .section-head {
+    border-top: 2px solid var(--art-ink);
+    padding-top: 14px;
+    margin-bottom: 24px;
   }
 
-  .theme-desc {
+  .section-head--copper {
+    border-top-color: var(--art-copper);
+  }
+
+  .section-folio {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--art-copper);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+
+  .section-head h2 {
     margin: 0;
-    font-size: 0.79rem;
-    color: var(--muted-foreground, var(--local-muted-fg));
-    line-height: 1.45;
+    font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--art-ink);
+  }
+
+  .section-lead {
+    margin: 10px 0 0;
+    font-size: 0.9375rem;
+    color: var(--art-caption);
+    max-width: 76ch;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 20px;
   }
 
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 18px;
   }
 
   .filter-btn {
     appearance: none;
-    border: 1px solid var(--border, var(--local-border));
-    background: var(--card, var(--local-card));
-    color: var(--card-foreground, var(--local-card-fg));
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.82rem;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--art-rule);
+    background: var(--art-sheet);
+    color: var(--art-sheet-ink);
+    border-radius: var(--art-radius);
+    font-family: inherit;
+    font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
   }
 
   .filter-btn:hover {
-    background: var(--accent, var(--local-accent));
-    color: var(--accent-foreground, var(--local-accent-fg));
+    background: var(--art-hover);
+    color: var(--art-hover-ink);
+    border-color: var(--art-action);
   }
 
-  .filter-btn.active {
-    background: var(--primary, var(--local-primary));
-    color: var(--primary-foreground, var(--local-primary-fg));
-    border-color: var(--primary, var(--local-primary));
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-    gap: 16px;
-  }
-
-  @media (max-width: 460px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    background: var(--card, var(--local-card));
-    color: var(--card-foreground, var(--local-card-fg));
-    border: 1px solid var(--border, var(--local-border));
-    border-radius: var(--radius, var(--local-radius));
-    padding: 16px;
-    gap: 11px;
-  }
-
-  .card.hidden {
-    display: none;
-  }
-
-  .card-meta-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .badge {
-    font-size: 0.72rem;
+  .filter-btn[aria-pressed="true"] {
+    background: var(--art-action);
+    color: var(--art-action-ink);
+    border-color: var(--art-action);
     font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
   }
 
-  .badge-critique {
-    background: var(--tag-crit-bg);
-    color: var(--tag-crit-fg);
-  }
-
-  .badge-hk {
-    background: var(--tag-hk-bg);
-    color: var(--tag-hk-fg);
-  }
-
-  .badge-tech {
-    background: var(--tag-tech-bg);
-    color: var(--tag-tech-fg);
-  }
-
-  .meta-pill {
-    font-size: 0.73rem;
-    font-weight: 600;
-    color: var(--muted-foreground, var(--local-muted-fg));
-    background: var(--muted, var(--local-muted));
-    padding: 2px 8px;
-    border-radius: 999px;
+  .filter-status {
+    font-size: 0.875rem;
+    color: var(--art-caption);
     font-variant-numeric: tabular-nums;
   }
 
-  .vid-heading {
+  /* Plates */
+  .plate {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 650;
-    line-height: 1.35;
+    background: var(--art-sheet);
+    color: var(--art-sheet-ink);
+    border: 1px solid var(--art-rule);
   }
 
-  .takeaway {
-    margin: 0;
-    font-size: 0.84rem;
-    color: var(--muted-foreground, var(--local-muted-fg));
+  .plate::before {
+    content: none;
+  }
+
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .plate--section img {
+    object-fit: contain;
+    background: #F7F4EC;
+  }
+
+  .plate figcaption {
+    padding: 12px 16px;
+    font-size: 0.875rem;
     line-height: 1.48;
+    color: var(--art-caption);
+    border-top: 1px solid var(--art-rule);
   }
 
+  .plate figcaption strong {
+    color: var(--art-sheet-ink);
+  }
+
+  .plate-action {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--art-action);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .plate-action:hover {
+    color: var(--art-ink);
+  }
+
+  /* YouTube player contract */
   .player-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: calc(var(--radius, var(--local-radius)) - 3px);
+    background: #000000;
+    border: 1px solid var(--art-rule);
     overflow: hidden;
-    background: #000;
-    border: 1px solid var(--border, var(--local-border));
-    margin-top: auto;
   }
 
   .player-wrap iframe {
@@ -325,96 +555,652 @@
     border: 0;
   }
 
+  .yt-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 12px;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: max(0px, calc(var(--art-radius) - 2px));
+    background: var(--art-secondary);
+    color: var(--art-secondary-ink);
+    border: 1px solid var(--art-rule);
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .yt-link:hover {
+    background: var(--art-hover);
+    color: var(--art-hover-ink);
+    border-color: var(--art-action);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text-link {
+    color: var(--art-action);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover {
+    color: var(--art-ink);
+  }
+
+  @media (max-width: 959px) {
+    .hero {
+      min-height: 0;
+    }
+    .hero__art {
+      position: static;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      z-index: auto;
+    }
+    .hero::before {
+      content: none;
+    }
+    .hero__copy {
+      width: 100%;
+      padding: 24px 20px;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .feature-section {
+      margin-top: 40px;
+    }
+    .feature-section--closing {
+      margin-top: 48px;
+    }
+    .nav-dash {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .filter-btn[aria-pressed="true"],
+    .tab-btn[aria-pressed="true"] {
+      border: 2px solid Highlight;
+      text-decoration: underline;
+    }
+    .nav-link[aria-current="page"] {
+      text-decoration: underline;
+    }
+  }
+
+  /* Five-mode comparison matrix */
+  .matrix-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--art-ink);
+    border-bottom: 1px solid var(--art-rule);
+    background: var(--art-sheet);
+  }
+
+  .mode-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .mode-table caption {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.8125rem;
+    color: var(--art-caption);
+    background: var(--art-wash);
+    border-bottom: 1px solid var(--art-rule);
+  }
+
+  .mode-table th,
+  .mode-table td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--art-rule);
+    vertical-align: top;
+  }
+
+  .mode-table thead th {
+    background: var(--art-wash);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--art-caption);
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .mode-table tbody th {
+    font-weight: 600;
+    color: var(--art-sheet-ink);
+    white-space: nowrap;
+  }
+
+  .mode-table tbody tr:last-child th,
+  .mode-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .mode-table tbody tr.is-art th {
+    border-left: 3px solid var(--art-copper);
+  }
+
+  .mode-table tbody tr.is-art {
+    background: var(--art-wash);
+  }
+
+  .mobile-modes {
+    display: none;
+  }
+
+  .mobile-mode-card {
+    background: var(--art-sheet);
+    border: 1px solid var(--art-rule);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .mobile-mode-card.is-art {
+    border-left: 3px solid var(--art-copper);
+    background: var(--art-wash);
+  }
+
+  .mobile-mode-card h3 {
+    margin: 0 0 10px;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .mobile-mode-card dl {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .mobile-mode-card dt {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--art-caption);
+  }
+
+  .mobile-mode-card dd {
+    margin: 2px 0 0;
+    font-size: 0.875rem;
+    color: var(--art-ink);
+  }
+
+  @media (max-width: 759px) {
+    .matrix-wrap {
+      display: none;
+    }
+    .mobile-modes {
+      display: block;
+    }
+  }
+
+  /* Four themes strip */
+  .themes-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--art-sheet);
+    border: 1px solid var(--art-rule);
+  }
+
+  @media (max-width: 1099px) {
+    .themes-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 759px) {
+    .themes-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .theme-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-right: 1px solid var(--art-rule);
+    border-bottom: 1px solid var(--art-rule);
+  }
+
+  .theme-cell:last-child {
+    border-right: 0;
+  }
+
+  .theme-folio {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--art-copper);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .theme-cell h3 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.26;
+    font-weight: 600;
+    color: var(--art-sheet-ink);
+  }
+
+  .theme-cell p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--art-caption);
+  }
+
+  .theme-action {
+    margin-top: auto;
+    padding-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--art-action);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .theme-action:hover {
+    color: var(--art-ink);
+  }
+
+  /* Video library grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 1099px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--art-sheet);
+    color: var(--art-sheet-ink);
+    border: 1px solid var(--art-rule);
+    border-top: 3px solid var(--art-ink);
+    padding: 20px;
+    gap: 12px;
+    scroll-margin-block-start: 16px;
+  }
+
+  .card.cat-critique { border-top-color: var(--tag-crit-fg); }
+  .card.cat-hk { border-top-color: var(--tag-hk-fg); }
+  .card.cat-tech { border-top-color: var(--tag-tech-fg); }
+
+  .card.hidden {
+    display: none;
+  }
+
+  @media (max-width: 759px) {
+    .card {
+      padding: 16px;
+    }
+  }
+
+  .card-meta-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.75rem;
+  }
+
+  .cat-label {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--art-ink);
+  }
+
+  .cat-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .meta-clock {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 0.75rem;
+    color: var(--art-caption);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .vid-heading {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
+    font-size: 1.3125rem;
+    line-height: 1.28;
+    font-weight: 600;
+    color: var(--art-sheet-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .vid-heading:focus {
+    outline: 3px solid var(--art-action);
+    outline-offset: 4px;
+  }
+
+  .listen-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--art-caption);
+    margin: 2px 0 -6px;
+  }
+
+  .takeaway {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.52;
+    color: var(--art-caption);
+  }
+
   .card-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-top: 2px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--art-rule);
   }
 
   .channel-name {
-    font-size: 0.79rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--muted-foreground, var(--local-muted-fg));
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: var(--art-sheet-ink);
+    min-width: 0;
   }
 
-  .yt-link {
-    flex-shrink: 0;
+  .return-band {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--art-ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .return-band p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--art-caption);
+    max-width: 56ch;
+  }
+
+  .closing-cta {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    min-height: 44px;
+    padding: 10px 18px;
+    background: var(--art-action);
+    color: var(--art-action-ink);
     text-decoration: none;
-    font-size: 0.77rem;
     font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: var(--secondary, var(--local-muted));
-    color: var(--secondary-foreground, var(--local-fg));
-    border: 1px solid var(--border, var(--local-border));
-    transition: background 0.15s ease, color 0.15s ease;
+    font-size: 0.9375rem;
+    border-radius: var(--art-radius);
   }
 
-  .yt-link:hover {
-    background: var(--accent, var(--local-accent));
-    color: var(--accent-foreground, var(--local-accent-fg));
+  .closing-cta:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="container">
-  <nav class="top-nav" aria-label="Pages">
-    <a class="nav-link" href="./">Deployments &amp; Scorecard</a>
-    <a class="nav-link active" href="deep-dives.html">Deep Dives &amp; Analysis</a>
-  </nav>
+  <div class="masthead">
+    <a class="wordmark js-home-link" href="./">CRRC ART <span class="wordmark-cjk" lang="zh-Hant">智軌</span></a>
+    <nav class="top-nav" aria-label="Pages">
+      <a class="nav-link js-home-link" href="./">Deployments &amp; Scorecard</a>
+      <span class="nav-dash" aria-hidden="true"></span>
+      <a class="nav-link" href="deep-dives.html" aria-current="page">Deep Dives &amp; Analysis</a>
+    </nav>
+  </div>
 
-  <header class="header">
-    <div class="header-top">
-      <h1>CRRC ART (智軌) — Deep Dives &amp; Analysis</h1>
-      <div class="stats">
-        <span class="stat-pill">9 Analytical Videos</span>
-        <span class="stat-pill">EN &amp; Cantonese</span>
+  <main id="main">
+    <div class="hero-band">
+      <header class="hero hero--study">
+        <img
+          class="hero__art"
+          src="assets/kai-tak-underdeck.webp"
+          srcset="assets/kai-tak-underdeck-960.webp 960w, assets/kai-tak-underdeck-1600.webp 1600w, assets/kai-tak-underdeck.webp 2400w"
+          sizes="(max-width: 1320px) 100vw, 1320px"
+          width="2400"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          alt="At blue hour a pedestrian looks up at a trackless tram crossing a concrete deck above the waterfront." />
+        <div class="hero__copy">
+          <span class="kicker">02 / CRRC ART <span lang="zh-Hant">智軌</span></span>
+          <h1>Deep Dives &amp; Analysis</h1>
+          <p class="hero__standfirst">How much depends on the vehicle, and how much on the street?</p>
+          <a class="hero__jump" href="#library">Jump to video library ↓</a>
+        </div>
+      </header>
+      <div class="hero__caption">
+        <span><span class="concept-tag">Concept illustration</span> Kai Tak · A study of the proposed elevated corridor.</span>
+        <span>Not an official engineering alignment.</span>
+      </div>
+      <div class="intro-bar">
+        <p class="intro-copy">
+          Engineering critiques, Hong Kong / Kai Tak policy &amp; tender breakdowns, and industry hardware walkthroughs examining whether trackless trams deliver on their promise.
+        </p>
+        <span class="intro-meta">9 analytical videos · EN &amp; Cantonese</span>
       </div>
     </div>
-    <p class="subtitle">
-      Engineering critiques, Hong Kong / Kai Tak policy &amp; tender breakdowns, and industry hardware walkthroughs examining whether trackless trams deliver on their promise.
-    </p>
-  </header>
 
-  <div id="fileNotice" class="notice">
-    <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). Click <strong>YouTube ↗</strong> on any card or serve locally with <code>python3 -m http.server</code>.
-  </div>
+    <div id="fileNotice" class="notice">
+      <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). Click <strong>YouTube ↗</strong> on any card or serve locally with <code>python3 -m http.server</code>.
+    </div>
 
-  <section class="themes-box" aria-label="Core themes across the videos">
-    <div class="theme-card">
-      <div class="theme-title">1. "Gadgetbahn" vs. Open BRT</div>
-      <p class="theme-desc">Critics argue ART is an optically guided bi-articulated e-bus with proprietary vendor lock-in, whereas standard BRT achieves similar capacity cheaper.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-title">2. Pavement Rutting &amp; 12–15 Yr Life</div>
-      <p class="theme-desc">Exact wheel-path tracking concentrates heavy loads on asphalt/concrete, while automotive suspension &amp; batteries wear out 2–3× faster than steel rail.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-title">3. Right-of-Way Is Everything</div>
-      <p class="theme-desc">Street-level ART stuck at red lights underperforms (Zhuzhou/Xi’an); dedicated corridors &amp; signal priority (Yibin) or elevated viaducts (Kai Tak) make or break it.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-title">4. Hong Kong’s Kai Tak Trade-Off</div>
-      <p class="theme-desc">SHKP + KMB’s HK$3.3B TOD deal breaks MTR’s monopoly and gets built by 2031—using a flat viaduct that can still be converted to e-BRT decades later.</p>
-    </div>
-  </section>
+    <section class="feature-section" id="modes" aria-labelledby="modes-heading">
+      <div class="section-head">
+        <span class="section-folio">01 · Five-mode comparison</span>
+        <h2 id="modes-heading">What has to be built?</h2>
+        <p class="section-lead">
+          Qualitative editorial context comparing the infrastructure each transit mode asks a city to build and maintain.
+        </p>
+      </div>
 
-  <div class="filters" role="tablist" aria-label="Filter deep dives">
-    <button class="filter-btn active" data-filter="all">All (9)</button>
-    <button class="filter-btn" data-filter="critique">Engineering &amp; Critiques (3)</button>
-    <button class="filter-btn" data-filter="hk">Hong Kong &amp; Kai Tak (4)</button>
-    <button class="filter-btn" data-filter="tech">Industry &amp; Hardware (2)</button>
-  </div>
+      <div class="matrix-wrap" tabindex="0" aria-label="Five-mode transit comparison table">
+        <table class="mode-table">
+          <caption>Typical configurations vary by corridor. Streetcar and light rail overlap. Priority, frequency and station design change outcomes.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mode</th>
+              <th scope="col">Running surface and guidance</th>
+              <th scope="col">Typical right of way</th>
+              <th scope="col">Question for the city</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">BRT · Bus rapid transit</th>
+              <td>Steered buses on pavement</td>
+              <td>Dedicated bus lanes or busway</td>
+              <td>Can the corridor protect buses from delays at junctions?</td>
+            </tr>
+            <tr class="is-art">
+              <th scope="row"><a class="text-link js-home-link" href="./#kai-tak">ART · Trackless tram</a></th>
+              <td>Rubber tyres following painted guidance</td>
+              <td>Marked street lane or separate paved deck</td>
+              <td>What pavement maintenance and supplier support will the fleet need?</td>
+            </tr>
+            <tr>
+              <th scope="row">Streetcar</th>
+              <td>Steel wheels on embedded rails</td>
+              <td>Often shares the street</td>
+              <td>Can intersections and kerb access accommodate fixed tracks?</td>
+            </tr>
+            <tr>
+              <th scope="row">LRT · Light rail transit</th>
+              <td>Steel wheels on rails</td>
+              <td>Often reserved, with some crossings</td>
+              <td>Where can a continuous alignment and stations fit?</td>
+            </tr>
+            <tr>
+              <th scope="row">Monorail</th>
+              <td>Vehicle supported by or suspended from a beam</td>
+              <td>Separate guideway, often elevated</td>
+              <td>How will stations, switches and evacuation fit the structures?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <main class="grid" id="grid"></main>
+      <div class="mobile-modes" aria-label="Five-mode transit comparison list">
+        <div class="mobile-mode-card">
+          <h3>BRT · Bus rapid transit</h3>
+          <dl>
+            <div><dt>Running surface &amp; guidance</dt><dd>Steered buses on pavement</dd></div>
+            <div><dt>Typical right of way</dt><dd>Dedicated bus lanes or busway</dd></div>
+            <div><dt>Question for the city</dt><dd>Can the corridor protect buses from delays at junctions?</dd></div>
+          </dl>
+        </div>
+        <div class="mobile-mode-card is-art">
+          <h3><a class="text-link js-home-link" href="./#kai-tak">ART · Trackless tram</a></h3>
+          <dl>
+            <div><dt>Running surface &amp; guidance</dt><dd>Rubber tyres following painted guidance</dd></div>
+            <div><dt>Typical right of way</dt><dd>Marked street lane or separate paved deck</dd></div>
+            <div><dt>Question for the city</dt><dd>What pavement maintenance and supplier support will the fleet need?</dd></div>
+          </dl>
+        </div>
+        <div class="mobile-mode-card">
+          <h3>Streetcar</h3>
+          <dl>
+            <div><dt>Running surface &amp; guidance</dt><dd>Steel wheels on embedded rails</dd></div>
+            <div><dt>Typical right of way</dt><dd>Often shares the street</dd></div>
+            <div><dt>Question for the city</dt><dd>Can intersections and kerb access accommodate fixed tracks?</dd></div>
+          </dl>
+        </div>
+        <div class="mobile-mode-card">
+          <h3>LRT · Light rail transit</h3>
+          <dl>
+            <div><dt>Running surface &amp; guidance</dt><dd>Steel wheels on rails</dd></div>
+            <div><dt>Typical right of way</dt><dd>Often reserved, with some crossings</dd></div>
+            <div><dt>Question for the city</dt><dd>Where can a continuous alignment and stations fit?</dd></div>
+          </dl>
+        </div>
+        <div class="mobile-mode-card">
+          <h3>Monorail</h3>
+          <dl>
+            <div><dt>Running surface &amp; guidance</dt><dd>Vehicle supported by or suspended from a beam</dd></div>
+            <div><dt>Typical right of way</dt><dd>Separate guideway, often elevated</dd></div>
+            <div><dt>Question for the city</dt><dd>How will stations, switches and evacuation fit the structures?</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="themes" aria-labelledby="themes-heading">
+      <div class="section-head">
+        <span class="section-folio">02 · Four ways to read the evidence</span>
+        <h2 id="themes-heading">Recurring arguments across the videos</h2>
+        <p class="section-lead">
+          Four core arguments raised across transit critiques, field reviews, and Hong Kong policy discussions. Follow any reading path directly into the library below.
+        </p>
+      </div>
+      <div class="themes-strip">
+        <div class="theme-cell">
+          <span class="theme-folio">01</span>
+          <h3>1. "Gadgetbahn" vs. Open BRT</h3>
+          <p>Critics argue ART is an optically guided bi-articulated e-bus with proprietary vendor lock-in, whereas standard BRT achieves similar capacity cheaper.</p>
+          <a class="theme-action js-theme-jump" href="?category=critique#library" data-cat="critique" data-target="library">Watch the engineering critiques →</a>
+        </div>
+        <div class="theme-cell">
+          <span class="theme-folio">02</span>
+          <h3>2. Pavement Rutting &amp; 12–15 Yr Life</h3>
+          <p>Exact wheel-path tracking concentrates heavy loads on asphalt/concrete, while automotive suspension &amp; batteries wear out 2–3× faster than steel rail.</p>
+          <a class="theme-action js-theme-jump" href="?category=critique#video-RjKG0Lw1uFc" data-cat="critique" data-target="video-RjKG0Lw1uFc">Examine the rutting argument →</a>
+        </div>
+        <div class="theme-cell">
+          <span class="theme-folio">03</span>
+          <h3>3. Right-of-Way Is Everything</h3>
+          <p>Street-level ART stuck at red lights underperforms (Zhuzhou/Xi’an); dedicated corridors &amp; signal priority (Yibin) or elevated viaducts (Kai Tak) make or break it.</p>
+          <a class="theme-action js-theme-jump" href="?category=critique#video-pBmmSkOsqmk" data-cat="critique" data-target="video-pBmmSkOsqmk">Ride the Yibin corridor →</a>
+        </div>
+        <div class="theme-cell">
+          <span class="theme-folio">04</span>
+          <h3>4. Hong Kong’s Kai Tak Trade-Off</h3>
+          <p>SHKP + KMB’s HK$3.3B TOD deal breaks MTR’s monopoly and gets built by 2031—using a flat viaduct that can still be converted to e-BRT decades later.</p>
+          <a class="theme-action js-theme-jump" href="?category=hk#library" data-cat="hk" data-target="library">See four Kai Tak analyses →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="library" aria-labelledby="library-heading">
+      <div class="section-head">
+        <span class="section-folio">03 · Analytical video library</span>
+        <h2 id="library-heading" tabindex="-1">Nine videos, three angles</h2>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filters" role="group" aria-label="Filter deep dives">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (9)</button>
+          <button class="filter-btn" type="button" data-filter="critique" aria-pressed="false">Engineering &amp; Critiques (3)</button>
+          <button class="filter-btn" type="button" data-filter="hk" aria-pressed="false">Hong Kong &amp; Kai Tak (4)</button>
+          <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false">Industry &amp; Hardware (2)</button>
+        </div>
+        <div class="filter-status" id="libraryStatus" aria-live="polite">Showing 9 of 9 videos</div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="return-band">
+        <p>Ready to check how these engineering and financial arguments hold up across the eight real-world corridors?</p>
+        <a class="closing-cta js-home-link" href="./#scorecard">Compare operating results →</a>
+      </div>
+    </section>
+  </main>
 </div>
 
 <script>
@@ -511,61 +1297,171 @@
     }
   ];
 
+  const VALID_CATS = new Set(["all", "critique", "hk", "tech"]);
+
   if (window.location.protocol === "file:") {
     document.getElementById("fileNotice").style.display = "block";
+    document.querySelectorAll(".js-home-link").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (href === "./") a.setAttribute("href", "index.html");
+      else if (href.startsWith("./#")) a.setAttribute("href", "index.html" + href.slice(2));
+    });
   }
 
-  function badgeClass(cat) {
-    if (cat === "critique") return "badge-critique";
-    if (cat === "hk") return "badge-hk";
-    return "badge-tech";
+  function dotColor(cat) {
+    if (cat === "critique") return "var(--tag-crit-fg)";
+    if (cat === "hk") return "var(--tag-hk-fg)";
+    return "var(--tag-tech-fg)";
+  }
+
+  function embedUrl(id) {
+    return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+  }
+
+  function escapeAttr(str) {
+    return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   }
 
   const grid = document.getElementById("grid");
+  const cardById = new Map();
 
   VIDEOS.forEach((v) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = `card cat-${v.category}`;
+    card.id = `video-${v.id}`;
     card.dataset.category = v.category;
+
+    const langAttr = v.lang === "粵語" ? ' lang="yue-Hant"' : "";
 
     card.innerHTML = `
       <div class="card-meta-top">
-        <span class="badge ${badgeClass(v.category)}">${v.categoryLabel}</span>
-        <span class="meta-pill">${v.lang} · ${v.duration}</span>
+        <span class="cat-label"><span class="cat-dot" style="background:${dotColor(v.category)}" aria-hidden="true"></span>${v.categoryLabel}</span>
+        <span class="meta-clock"><span${langAttr}>${v.lang}</span> · ${v.duration}</span>
       </div>
-      <h2 class="vid-heading">${v.title}</h2>
-      <p class="takeaway">${v.takeaway}</p>
       <div class="player-wrap">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0"
-          title="${v.title.replace(/"/g, "&quot;")}"
+          src="${embedUrl(v.id)}"
+          title="${escapeAttr(v.title)}"
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
         </iframe>
       </div>
+      <h3 class="vid-heading" tabindex="-1"${langAttr}>${v.title}</h3>
+      <div class="listen-label">What to listen for</div>
+      <p class="takeaway">${v.takeaway}</p>
       <div class="card-foot">
         <span class="channel-name">${v.channel}</span>
-        <a class="yt-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+        <a class="yt-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escapeAttr(v.title)} on YouTube">
           YouTube ↗
         </a>
       </div>
     `;
+
+    cardById.set(v.id, { card, v, iframe: card.querySelector("iframe") });
     grid.appendChild(card);
   });
 
   const filterBtns = document.querySelectorAll(".filter-btn");
+  const libraryStatus = document.getElementById("libraryStatus");
+  let activeCategory = "all";
+
+  function applyCategory(cat, opts = {}) {
+    const safeCat = VALID_CATS.has(cat) ? cat : "all";
+    activeCategory = safeCat;
+
+    filterBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.filter === safeCat ? "true" : "false");
+    });
+
+    let visibleCount = 0;
+    cardById.forEach(({ card, v, iframe }) => {
+      const show = safeCat === "all" || v.category === safeCat;
+      if (show) {
+        visibleCount += 1;
+        const wasHidden = card.classList.contains("hidden");
+        card.classList.remove("hidden");
+        if (wasHidden || iframe.getAttribute("src") === "about:blank") {
+          iframe.src = embedUrl(v.id);
+          iframe.title = v.title;
+        }
+      } else {
+        if (!card.classList.contains("hidden")) {
+          card.classList.add("hidden");
+          iframe.src = "about:blank";
+        }
+      }
+    });
+
+    libraryStatus.textContent = `Showing ${visibleCount} of ${VIDEOS.length} videos`;
+
+    if (opts.updateUrl) {
+      try {
+        const url = new URL(window.location.href);
+        if (safeCat === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", safeCat);
+        if (opts.hash !== undefined) {
+          url.hash = opts.hash;
+        } else if (url.hash.startsWith("#video-")) {
+          const hid = url.hash.slice(7);
+          const entry = cardById.get(hid);
+          if (!entry || (safeCat !== "all" && entry.v.category !== safeCat)) {
+            url.hash = "";
+          }
+        }
+        history.pushState({ category: safeCat }, "", url.toString());
+      } catch (_) {}
+    }
+  }
+
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".card").forEach((card) => {
-        card.classList.toggle("hidden", f !== "all" && card.dataset.category !== f);
-      });
+      applyCategory(btn.dataset.filter, { updateUrl: true });
     });
   });
+
+  document.querySelectorAll(".js-theme-jump").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const cat = a.dataset.cat;
+      const targetId = a.dataset.target;
+      applyCategory(cat, { updateUrl: true, hash: `#${targetId}` });
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        const focusEl = targetId === "library" ? document.getElementById("library-heading") : el.querySelector(".vid-heading");
+        if (focusEl) focusEl.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  function syncFromLocation(scrollToHash) {
+    const params = new URLSearchParams(window.location.search);
+    let cat = params.get("category") || "all";
+    if (!VALID_CATS.has(cat)) cat = "all";
+
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#video-")) {
+      const vid = hash.slice(7);
+      const entry = cardById.get(vid);
+      if (entry && cat !== "all" && entry.v.category !== cat) {
+        cat = entry.v.category;
+      }
+    }
+
+    applyCategory(cat, { updateUrl: false });
+
+    if (scrollToHash && hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    }
+  }
+
+  window.addEventListener("popstate", () => syncFromLocation(false));
+  syncFromLocation(true);
 </script>
 </body>
 </html>
