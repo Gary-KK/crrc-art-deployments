@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CRRC ART (智軌) — Global Deployments Video Showcase</title>
+<title>CRRC ART (智軌) — Global Deployments, Ridership &amp; Health Scorecard</title>
 <style>
   :root {
     --local-bg: #ffffff;
@@ -22,8 +22,12 @@
     --status-op-fg: #15803d;
     --status-test-bg: rgba(37, 99, 235, 0.14);
     --status-test-fg: #1d4ed8;
-    --status-susp-bg: rgba(217, 119, 6, 0.15);
-    --status-susp-fg: #b45309;
+    --status-susp-bg: rgba(220, 38, 38, 0.13);
+    --status-susp-fg: #b91c1c;
+    --rating-high: #16a34a;
+    --rating-mid: #d97706;
+    --rating-low: #dc2626;
+    --rating-pre: #2563eb;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -43,8 +47,12 @@
       --status-op-fg: #4ade80;
       --status-test-bg: rgba(96, 165, 250, 0.18);
       --status-test-fg: #60a5fa;
-      --status-susp-bg: rgba(251, 191, 36, 0.18);
-      --status-susp-fg: #fbbf24;
+      --status-susp-bg: rgba(248, 113, 113, 0.18);
+      --status-susp-fg: #f87171;
+      --rating-high: #4ade80;
+      --rating-mid: #fbbf24;
+      --rating-low: #f87171;
+      --rating-pre: #60a5fa;
     }
   }
 
@@ -63,15 +71,15 @@
   }
 
   .container {
-    max-width: 1280px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 24px 20px 40px;
+    padding: 24px 20px 44px;
   }
 
   .header {
     padding: 4px 0 16px;
     border-bottom: 1px solid var(--border, var(--local-border));
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .header-top {
@@ -84,7 +92,7 @@
 
   h1 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -100,11 +108,10 @@
     flex-wrap: wrap;
     gap: 8px;
     font-size: 0.78rem;
-    color: var(--muted-foreground, var(--local-muted-fg));
   }
 
   .stat-pill {
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--muted, var(--local-muted));
     color: var(--foreground, var(--local-fg));
@@ -129,6 +136,90 @@
     border-radius: 4px;
     background: var(--background, var(--local-bg));
     color: var(--foreground, var(--local-fg));
+  }
+
+  .scorecard-wrap {
+    margin-bottom: 20px;
+    background: var(--card, var(--local-card));
+    border: 1px solid var(--border, var(--local-border));
+    border-radius: var(--radius, var(--local-radius));
+    padding: 16px;
+  }
+
+  .scorecard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  .scorecard-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .scorecard-note {
+    font-size: 0.78rem;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, var(--local-border));
+    vertical-align: middle;
+  }
+
+  th {
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .score-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .score-num {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+  }
+
+  .mini-bar {
+    width: 58px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--muted, var(--local-muted));
+    overflow: hidden;
+  }
+
+  .mini-fill {
+    height: 100%;
+    border-radius: 999px;
   }
 
   .filters {
@@ -164,8 +255,14 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
     gap: 16px;
+  }
+
+  @media (max-width: 460px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .card {
@@ -192,7 +289,7 @@
 
   .city {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.04rem;
     font-weight: 650;
     line-height: 1.3;
   }
@@ -229,8 +326,84 @@
 
   .desc {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .metrics-box {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 11px 12px;
+    border-radius: calc(var(--radius, var(--local-radius)) - 2px);
+    background: var(--background, var(--local-bg));
+    border: 1px solid var(--border, var(--local-border));
+  }
+
+  .health-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .health-label {
+    font-size: 0.74rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, var(--local-muted-fg));
+  }
+
+  .health-score-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .health-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--muted, var(--local-muted));
+    overflow: hidden;
+  }
+
+  .health-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    padding-top: 2px;
+  }
+
+  .metric-item {
+    min-width: 0;
+  }
+
+  .metric-item.full {
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--border, var(--local-border));
+    padding-top: 7px;
+  }
+
+  .metric-k {
+    font-size: 0.71rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, var(--local-muted-fg));
+    margin-bottom: 2px;
+  }
+
+  .metric-v {
+    font-size: 0.8rem;
+    color: var(--foreground, var(--local-fg));
+    line-height: 1.4;
   }
 
   .tabs {
@@ -296,7 +469,7 @@
   }
 
   .vid-title {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
@@ -304,7 +477,7 @@
   }
 
   .vid-channel {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--muted-foreground, var(--local-muted-fg));
   }
 
@@ -314,7 +487,7 @@
     align-items: center;
     gap: 4px;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 600;
     padding: 5px 10px;
     border-radius: 6px;
@@ -330,12 +503,13 @@
   }
 
   .footer-note {
-    margin-top: 18px;
-    padding: 14px 16px;
+    margin-top: 20px;
+    padding: 15px 16px;
     border-radius: var(--radius, var(--local-radius));
     background: var(--muted, var(--local-muted));
-    font-size: 0.83rem;
+    font-size: 0.84rem;
     color: var(--muted-foreground, var(--local-muted-fg));
+    line-height: 1.55;
   }
 
   .footer-note strong {
@@ -347,20 +521,42 @@
 <div class="container">
   <header class="header">
     <div class="header-top">
-      <h1>CRRC ART (智軌) — Global Deployments</h1>
+      <h1>CRRC ART (智軌) — Global Deployments &amp; Health Scorecard</h1>
       <div class="stats">
         <span class="stat-pill">8 Locations</span>
-        <span class="stat-pill">13 Embedded Videos</span>
+        <span class="stat-pill">5 Operating · 1 Rollout · 2 Suspended</span>
+        <span class="stat-pill">13 Videos</span>
       </div>
     </div>
     <p class="subtitle">
-      Trackless rubber-tyred Autonomous Rail Rapid Transit systems operating or rolling out worldwide — the same CRRC platform selected for Hong Kong’s Kai Tak Smart and Green Mass Transit System.
+      Trackless rubber-tyred Autonomous Rail Rapid Transit deployments worldwide, with published ridership, fare/operating cost realities, operational health ratings, and embedded footage.
     </p>
   </header>
 
   <div id="fileNotice" class="notice">
-    <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). If a player doesn’t load, click <strong>YouTube ↗</strong> on any card or serve this folder locally with <code>python3 -m http.server</code>.
+    <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). Click <strong>YouTube ↗</strong> on any card or serve locally with <code>python3 -m http.server</code>.
   </div>
+
+  <section class="scorecard-wrap" aria-label="Operational health scorecard">
+    <div class="scorecard-head">
+      <h2 class="scorecard-title">Operational Health Scorecard</h2>
+      <span class="scorecard-note">Note: None of the operators publish standalone P&amp;L statements; every operating line runs with public subsidies (or free fares).</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Ridership</th>
+            <th>Fare &amp; Cost / Subsidy</th>
+            <th>Health Rating</th>
+          </tr>
+        </thead>
+        <tbody id="scorecardBody"></tbody>
+      </table>
+    </div>
+  </section>
 
   <div class="filters" role="tablist" aria-label="Filter deployments">
     <button class="filter-btn active" data-filter="all">All (8)</button>
@@ -374,7 +570,8 @@
   <main class="grid" id="grid"></main>
 
   <section class="footer-note">
-    <strong>Note on Hong Kong (Kai Tak):</strong> Unlike almost all of the street-level systems shown above, the Kai Tak Smart and Green Mass Transit System (awarded Dec 2026, targeting 2031) will run CRRC’s ART vehicles on a fully <strong>dedicated elevated viaduct</strong> between Kai Tak MTR Station and the Kai Tak Cruise Terminal.
+    <strong>Benchmark — Hong Kong Kai Tak Smart &amp; Green Mass Transit System (2031 target):</strong>
+    Unlike the street-level systems above, Kai Tak’s 3.5 km CRRC ART line (awarded Dec 2026 at HK$3.3B + 3 property development plots) will run on a <strong>fully dedicated elevated viaduct</strong>. Initial ridership is projected at <strong>~10,000+ riders/day (~2,850+/km/day)</strong> at ~HK$6/ride — nearly <strong>8× Yibin’s per-km ridership density</strong> (~360/km/day across ~80 km), giving it stronger operating fundamentals even though property rights are needed to cross-subsidize viaduct capital cost.
   </section>
 </div>
 
@@ -382,11 +579,20 @@
   const LOCATIONS = [
     {
       city: "Yibin, Sichuan (宜賓)",
+      shortCity: "Yibin, China",
       region: "china",
-      regionLabel: "Mainland China · First Full Commercial Network",
+      regionLabel: "Mainland China · ~80 km Network (T1, T2, T4)",
       status: "operating",
       statusLabel: "Operating",
-      desc: "The largest and most mature ART network in service, operating multiple commercial routes since late 2018.",
+      rating: 7.5,
+      ratingText: "7.5 / 10 · Healthy & Growing",
+      ratingTone: "high",
+      ridershipShort: "10.44M in 2024 (~28.6k/day); +15.9% May Day '26",
+      costShort: "~RMB 2 fare; opex undisclosed, subsidy + side biz",
+      ridership: "10.44M riders in 2024 (~28,600/day across ~80 km; T1: 7.23M, +34% YoY; T4: 3.06M, ~10k/day). May Day 2026 hit 237.2k (+15.9% YoY).",
+      cost: "Fare ~RMB 2; standalone opex undisclosed. Operator confirms ticket revenue doesn’t cover opex/batteries—supported by city subsidies + retail/EV charging/ads.",
+      healthNote: "Only globally proven network-scale ART; dedicated lanes & green-wave signal priority deliver real speed.",
+      desc: "The largest and most mature ART network in service, expanding across multiple commercial corridors since late 2018.",
       videos: [
         {
           label: "Ride & Street Footage",
@@ -403,12 +609,77 @@
       ]
     },
     {
-      city: "Zhuzhou, Hunan (株洲)",
-      region: "china",
-      regionLabel: "Mainland China · Birthplace of ART",
+      city: "Abu Dhabi, UAE",
+      shortCity: "Abu Dhabi, UAE",
+      region: "intl",
+      regionLabel: "International · ~27 km Corridor (~25 Stations)",
       status: "operating",
       statusLabel: "Operating",
-      desc: "Home to CRRC Zhuzhou Institute where ART was developed; operates multi-line urban corridors such as A1 and A2.",
+      rating: 6.5,
+      ratingText: "6.5 / 10 · Stable & State-Backed",
+      ratingTone: "high",
+      ridershipShort: "Not broken out (city transit >245k/day)",
+      costShort: "AED 2 + 5 fils/km; AED 300M+ tech upgrade ('26)",
+      ridership: "Standalone ART ridership not broken out publicly (overall Abu Dhabi bus/transit network surpassed 245k daily riders in 2024).",
+      cost: "Heavily subsidized fare (AED 2 base + 5 fils/km); unit opex undisclosed. Backed by AED 300M+ (~US$81M) smart-transit backbone investment in late 2026.",
+      healthNote: "Low shutdown risk thanks to sovereign funding; standalone unit economics remain opaque.",
+      desc: "Heat- and sand-adapted fleet linking Al Reem Mall and Marina Mall via Zayed the First St and Corniche.",
+      videos: [
+        {
+          label: "Ride & Station Tour",
+          id: "r2JQ2d-eBXc",
+          title: "Abu Dhabi Tram | The Autonomous Rapid Transit (ART)",
+          channel: "NowHereBlow"
+        }
+      ]
+    },
+    {
+      city: "Campeche, Mexico (Tren Ligero)",
+      shortCity: "Campeche, Mexico",
+      region: "intl",
+      regionLabel: "International · 15.2 km, 14 Stations (Opened Aug 2025)",
+      status: "operating",
+      statusLabel: "Operating",
+      rating: 5.5,
+      ratingText: "5.5 / 10 · Early Ramp-Up, Subsidy-Heavy",
+      ratingTone: "mid",
+      ridershipShort: "Not published (local uptake lagged; Tren Maya tie)",
+      costShort: "MXN 4.2B capex; fare cut 33% (MXN 18→12) Apr '26",
+      ridership: "Exact daily counts not published. Local analyses note daily usage has lagged 300/unit design capacity and relies heavily on Tren Maya passenger transfers.",
+      cost: "High capex (MXN 4.2B / ~US$210M+); opex undisclosed. Fares permanently cut 33% in Apr 2026 (MXN 18 → 12 general; MXN 6 concession) to boost local use.",
+      healthNote: "Running reliably 18 hrs/day, but steep upfront cost and fare cuts confirm heavy ongoing state subsidy.",
+      desc: "Latin America’s first DRT/ART line linking Campeche’s Historic Center, Airport, and Tren Maya station.",
+      videos: [
+        {
+          label: "Full Route Walkthrough",
+          id: "se0sh3yNgho",
+          title: "¡Conoce el NUEVO Tren Ligero DRT de CAMPECHE! Recorrido COMPLETO",
+          channel: "SNT: Movilidad Urbana"
+        },
+        {
+          label: "Official CRRC Launch",
+          id: "-FwrfabnShM",
+          title: "CRRC’s DRT Begins Commercial Operation in Campeche, Mexico",
+          channel: "CRRC Corporation Ltd."
+        }
+      ]
+    },
+    {
+      city: "Zhuzhou, Hunan (株洲)",
+      shortCity: "Zhuzhou, China",
+      region: "china",
+      regionLabel: "Mainland China · ~13 km (A1 & A2 Lines)",
+      status: "operating",
+      statusLabel: "Operating",
+      rating: 5.0,
+      ratingText: "5.0 / 10 · Hometown Showcase, Mixed Traffic",
+      ratingTone: "mid",
+      ridershipShort: "Not published (busy peaks, sparse off-peak)",
+      costShort: "~RMB 2 fare; higher per-km cost than e-buses",
+      ridership: "Recent daily figures not published; handles solid commuter peaks on main corridors but has low off-peak load factors.",
+      cost: "Standard bus fares (~RMB 2) don’t cover higher vehicle depreciation, batteries & upkeep vs. normal e-buses; relies on city subsidies.",
+      healthNote: "Safe from shutdown as CRRC’s hometown showroom, but mixed bus lanes & red lights limit rapid-transit speed.",
+      desc: "Birthplace of CRRC ART where A1/A2 share road lanes with conventional buses and street traffic.",
       videos: [
         {
           label: "Zhuzhou Street Footage",
@@ -426,11 +697,20 @@
     },
     {
       city: "Suzhou / Wujiang, Jiangsu (蘇州吳江)",
+      shortCity: "Suzhou / Wujiang, China",
       region: "china",
-      regionLabel: "Mainland China · Metro-to-Scenic Shuttle",
+      regionLabel: "Mainland China · 5.1 km T1 Demonstration Line",
       status: "operating",
       statusLabel: "Operating",
-      desc: "Wujiang T1 demonstration line (~5.1 km) bridging Suzhou Metro Line 4 (Tongli Station) to Tongli Ancient Town.",
+      rating: 4.5,
+      ratingText: "4.5 / 10 · Stable Free Tourist Shuttle",
+      ratingTone: "mid",
+      ridershipShort: "Not published (packed holidays, quiet weekdays)",
+      costShort: "Free to ride (0% farebox); 100% subsidized",
+      ridership: "Exact daily counts unpublished. Strongly holiday-driven: packed on weekends/festivals (15-min intervals during 2026 holidays), very quiet weekdays.",
+      cost: "Opex undisclosed; rides remain free (0% farebox recovery), fully funded by local government / operator on a small 5.1 km footprint.",
+      healthNote: "Reliable tourist amenity connecting Tongli Metro to Tongli Ancient Town, not a commercial transit model.",
+      desc: "Short last-mile scenic shuttle linking Suzhou Metro Line 4 (Tongli Station) to Tongli Ancient Town.",
       videos: [
         {
           label: "Line T1 Operation",
@@ -441,50 +721,21 @@
       ]
     },
     {
-      city: "Abu Dhabi, UAE",
-      region: "intl",
-      regionLabel: "International · Desert-Adapted Fleet",
-      status: "operating",
-      statusLabel: "Operating",
-      desc: "Customized for extreme heat, humidity, and sand; deployed on Abu Dhabi Island and Yas Island corridors.",
-      videos: [
-        {
-          label: "Ride & Station Tour",
-          id: "r2JQ2d-eBXc",
-          title: "Abu Dhabi Tram | The Autonomous Rapid Transit (ART)",
-          channel: "NowHereBlow"
-        }
-      ]
-    },
-    {
-      city: "Campeche, Mexico (Tren Ligero)",
-      region: "intl",
-      regionLabel: "International · Latin America’s First DRT/ART",
-      status: "operating",
-      statusLabel: "Operating",
-      desc: "Opened July 2025 (~15 km, 14 stations), linking Campeche’s Historic Center, Airport, and Tren Maya station.",
-      videos: [
-        {
-          label: "Full Route Walkthrough",
-          id: "se0sh3yNgho",
-          title: "¡Conoce el NUEVO Tren Ligero DRT de CAMPECHE! Recorrido COMPLETO",
-          channel: "SNT: Movilidad Urbana"
-        },
-        {
-          label: "Official CRRC Launch",
-          id: "-FwrfabnShM",
-          title: "CRRC’s DRT Begins Commercial Operation in Campeche, Mexico",
-          channel: "CRRC Corporation Ltd."
-        }
-      ]
-    },
-    {
       city: "Kuching, Sarawak, Malaysia (KUTS)",
+      shortCity: "Kuching, Malaysia",
       region: "intl",
-      regionLabel: "International · Hydrogen-Powered ART",
+      regionLabel: "International · ~70 km Hydrogen ART Network",
       status: "testing",
       statusLabel: "Testing & Rollout",
-      desc: "World’s first hydrogen fuel-cell ART network (~70 km across 3 lines); prototype & production units in testing.",
+      rating: null,
+      ratingText: "Pre-Launch · Under Testing",
+      ratingTone: "pre",
+      ridershipShort: "Pre-launch (public target ~2027)",
+      costShort: "State-funded hydrogen network; opex TBD",
+      ridership: "Not yet in full public commercial service; prototype and production hydrogen units undergoing testing and corridor rollout.",
+      cost: "Large state-backed Sarawak Metro investment covering 3 lines, Rembus depot, and hydrogen production/refuelling; real opex yet to be proven.",
+      healthNote: "World’s most ambitious ART testbed—hydrogen fuel costs & maintenance reliability will be the key test.",
+      desc: "World’s first hydrogen fuel-cell ART system spanning Blue, Red, and Green lines across Greater Kuching.",
       videos: [
         {
           label: "Vehicle Arrival & Update",
@@ -502,11 +753,20 @@
     },
     {
       city: "Harbin, Heilongjiang (哈爾濱)",
+      shortCity: "Harbin, China",
       region: "china",
-      regionLabel: "Mainland China · Cold-Weather Deployment",
+      regionLabel: "Mainland China · Opened Feb 2022 → Halted 2024",
       status: "suspended",
       statusLabel: "Suspended",
-      desc: "Demonstrated sub-zero ice/snow ART operations in Northern China; later faced operational suspensions.",
+      rating: 0,
+      ratingText: "0 / 10 · Suspended (2024)",
+      ratingTone: "low",
+      ridershipShort: "Suspended (historically low suburban load)",
+      costShort: "High winter upkeep & battery loss vs. low fares",
+      ridership: "Suspended in 2024 (officially for 'upgrades and renovation'); suffered low suburban ridership relative to fleet capacity.",
+      cost: "Severe sub-zero winters degraded battery range, ice reduced tyre traction, and snow interfered with optical markings—driving up maintenance.",
+      healthNote: "Cautionary case for ART in harsh snow/ice climates and low-density districts.",
+      desc: "China’s northernmost cold-weather ART line; suspended in 2024 amid winter & ridership challenges.",
       videos: [
         {
           label: "Winter Passenger Run",
@@ -524,11 +784,20 @@
     },
     {
       city: "Xi'an / Xixian New Area, Shaanxi (西安)",
+      shortCity: "Xi'an (Xixian), China",
       region: "china",
-      regionLabel: "Mainland China · Northwest First ART Line",
+      regionLabel: "Mainland China · Opened Mar 2023 → Dismantled Jan 2026",
       status: "suspended",
-      statusLabel: "Suspended",
-      desc: "Opened March 2023 linking Metro Line 5 to Kunming Lake; later reported suspended due to low ridership.",
+      statusLabel: "Dismantled",
+      rating: 0,
+      ratingText: "0 / 10 · Dismantled (Jan 2026)",
+      ratingTone: "low",
+      ridershipShort: "Dismantled (extremely low ridership <3 yrs)",
+      costShort: "RMB 705M capex; unsustainable annual deficit",
+      ridership: "Shut down in Jan 2026 (<3 years after opening) with fences and gates dismantled; ridership stayed dismal because key stops never opened.",
+      cost: "RMB 705M total investment; ticket revenue was negligible against fixed operating costs, while fenced center lanes worsened car traffic.",
+      healthNote: "Textbook warning against building specialized ART in unfinished low-density suburbs without real anchor demand.",
+      desc: "Northwest China’s first ART line; halted and stripped of dedicated-lane barriers in early 2026.",
       videos: [
         {
           label: "Opening Day 4K Ride",
@@ -544,7 +813,18 @@
     document.getElementById("fileNotice").style.display = "block";
   }
 
-  const grid = document.getElementById("grid");
+  function toneColor(tone) {
+    if (tone === "high") return "var(--rating-high)";
+    if (tone === "mid") return "var(--rating-mid)";
+    if (tone === "pre") return "var(--rating-pre)";
+    return "var(--rating-low)";
+  }
+
+  function badgeClass(status) {
+    if (status === "operating") return "badge-operating";
+    if (status === "testing") return "badge-testing";
+    return "badge-suspended";
+  }
 
   function embedUrl(id) {
     return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
@@ -554,6 +834,31 @@
     return `https://www.youtube.com/watch?v=${id}`;
   }
 
+  // Render summary scorecard table
+  const scorecardBody = document.getElementById("scorecardBody");
+  LOCATIONS.forEach((loc) => {
+    const tr = document.createElement("tr");
+    const pct = loc.rating === null ? 100 : (loc.rating / 10) * 100;
+    const scoreStr = loc.rating === null ? "TBD" : `${loc.rating.toFixed(1)}/10`;
+    const color = toneColor(loc.ratingTone);
+    tr.innerHTML = `
+      <td><strong>${loc.shortCity}</strong></td>
+      <td><span class="badge ${badgeClass(loc.status)}">${loc.statusLabel}</span></td>
+      <td>${loc.ridershipShort}</td>
+      <td>${loc.costShort}</td>
+      <td>
+        <span class="score-inline">
+          <span class="score-num" style="color:${color}">${scoreStr}</span>
+          <span class="mini-bar"><span class="mini-fill" style="width:${pct}%;background:${color};${loc.rating === null ? "opacity:0.45;" : ""}"></span></span>
+        </span>
+      </td>
+    `;
+    scorecardBody.appendChild(tr);
+  });
+
+  // Render cards
+  const grid = document.getElementById("grid");
+
   LOCATIONS.forEach((loc) => {
     const card = document.createElement("article");
     card.className = "card";
@@ -561,9 +866,8 @@
     card.dataset.status = loc.status;
 
     const first = loc.videos[0];
-    const badgeClass =
-      loc.status === "operating" ? "badge-operating" :
-      loc.status === "testing" ? "badge-testing" : "badge-suspended";
+    const color = toneColor(loc.ratingTone);
+    const pct = loc.rating === null ? 100 : (loc.rating / 10) * 100;
 
     const tabsHtml = loc.videos.length > 1
       ? `<div class="tabs" role="tablist">
@@ -581,9 +885,34 @@
           <h2 class="city">${loc.city}</h2>
           <div class="region-label">${loc.regionLabel}</div>
         </div>
-        <span class="badge ${badgeClass}">${loc.statusLabel}</span>
+        <span class="badge ${badgeClass(loc.status)}">${loc.statusLabel}</span>
       </div>
       <p class="desc">${loc.desc}</p>
+
+      <div class="metrics-box">
+        <div class="health-row">
+          <span class="health-label">Operational Health</span>
+          <span class="health-score-tag" style="color:${color}">${loc.ratingText}</span>
+        </div>
+        <div class="health-track">
+          <div class="health-fill" style="width:${pct}%;background:${color};${loc.rating === null ? "opacity:0.45;" : ""}"></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-item">
+            <div class="metric-k">Ridership</div>
+            <div class="metric-v">${loc.ridership}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-k">Fare &amp; Cost / Subsidy</div>
+            <div class="metric-v">${loc.cost}</div>
+          </div>
+          <div class="metric-item full">
+            <div class="metric-k">Assessment</div>
+            <div class="metric-v">${loc.healthNote}</div>
+          </div>
+        </div>
+      </div>
+
       ${tabsHtml}
       <div class="player-wrap">
         <iframe
