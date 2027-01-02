@@ -8,50 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" />
 <style>
-  :root {
-    --local-bg: #F7F4EC;
-    --local-fg: #182D33;
-    --local-card: #FFFDF7;
-    --local-card-fg: #182D33;
-    --local-muted: #EAE9DE;
-    --local-muted-fg: #516166;
-    --local-border: #CDCFC3;
-    --local-primary: #00635D;
-    --local-primary-fg: #FFFFFF;
-    --local-accent: #E0F0E9;
-    --local-accent-fg: #00635D;
-    --local-radius: 6px;
-    --art-copper: #9B412A;
-    --art-amber: #845305;
-    --art-blue: #2B5687;
-    --art-red: #973B3B;
-    --gutter: clamp(16px, 4vw, 56px);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --local-bg: #101B20;
-      --local-fg: #F4F0E6;
-      --local-card: #17262B;
-      --local-card-fg: #F4F0E6;
-      --local-muted: #203239;
-      --local-muted-fg: #ABBDBE;
-      --local-border: #3C545A;
-      --local-primary: #79DBCB;
-      --local-primary-fg: #102420;
-      --local-accent: #173F3C;
-      --local-accent-fg: #79DBCB;
-      --art-copper: #FFA487;
-      --art-amber: #EFC579;
-      --art-blue: #9BC6FC;
-      --art-red: #FFA3A4;
-    }
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
+  *, *::before, *::after { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
@@ -59,47 +16,9 @@
     color: var(--foreground, var(--local-fg));
     font-family: var(--font-sans, "IBM Plex Sans", system-ui), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     font-size: 16px;
-    line-height: 1.5625;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  .container {
-    --art-paper: var(--background, var(--local-bg));
-    --art-ink: var(--foreground, var(--local-fg));
-    --art-sheet: var(--card, var(--local-card));
-    --art-sheet-ink: var(--card-foreground, var(--local-card-fg));
-    --art-wash: var(--muted, var(--local-muted));
-    --art-caption: var(--muted-foreground, var(--local-muted-fg));
-    --art-rule: var(--border, var(--local-border));
-    --art-action: var(--primary, var(--local-primary));
-    --art-action-ink: var(--primary-foreground, var(--local-primary-fg));
-    --art-hover: var(--accent, var(--local-accent));
-    --art-hover-ink: var(--accent-foreground, var(--local-accent-fg));
-    --art-secondary: var(--secondary, var(--local-muted));
-    --art-secondary-ink: var(--secondary-foreground, var(--local-fg));
-    --art-radius: var(--radius, var(--local-radius));
-    --rating-high: var(--art-action);
-    --rating-mid: var(--art-amber);
-    --rating-pre: var(--art-blue);
-    --rating-low: var(--art-red);
-    --status-op-fg: var(--rating-high);
-    --status-test-fg: var(--rating-pre);
-    --status-susp-fg: var(--rating-low);
-    --tag-crit-fg: var(--art-amber);
-    --tag-hk-fg: var(--art-copper);
-    --tag-tech-fg: var(--art-blue);
-    --status-op-bg: transparent;
-    --status-test-bg: transparent;
-    --status-susp-bg: transparent;
-    --tag-crit-bg: transparent;
-    --tag-hk-bg: transparent;
-    --tag-tech-bg: transparent;
-
-    width: min(1320px, 100% - 2 * var(--gutter));
-    margin: 0 auto;
-    padding: 0 0 64px;
-    color: var(--art-ink);
   }
 
   .skip-link {
@@ -108,112 +27,21 @@
     top: -64px;
     z-index: 100;
     padding: 10px 16px;
-    background: var(--art-action);
-    color: var(--art-action-ink);
+    background: var(--primary, var(--local-primary));
+    color: var(--primary-foreground, var(--local-primary-fg));
     font-weight: 600;
     font-size: 0.875rem;
     text-decoration: none;
-    border-radius: var(--art-radius);
+    border-radius: 5px;
   }
-  .skip-link:focus {
-    top: 12px;
-  }
+  .skip-link:focus { top: 12px; }
 
   :focus-visible {
-    outline: 3px solid var(--art-action);
+    outline: 3px solid var(--art-action, var(--local-primary));
     outline-offset: 3px;
   }
 
-  /* Masthead rail */
-  .masthead {
-    min-height: 64px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--art-rule);
-  }
-
-  .wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    text-decoration: none;
-    color: var(--art-ink);
-    font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
-    font-weight: 600;
-    font-size: 1.0625rem;
-    letter-spacing: -0.015em;
-  }
-
-  .wordmark-cjk {
-    font-family: "Songti TC", "Noto Serif TC", "PingFang TC", serif;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--art-copper);
-  }
-
-  .top-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-  }
-
-  .nav-dash {
-    width: 28px;
-    height: 0;
-    border-top: 2px dashed var(--art-rule);
-    flex-shrink: 0;
-  }
-
-  .nav-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 4px;
-    text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--art-caption);
-    transition: color 140ms ease;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: var(--art-action);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 160ms ease-out;
-  }
-
-  .nav-link:hover {
-    color: var(--art-ink);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .nav-link[aria-current="page"] {
-    color: var(--art-ink);
-  }
-
-  .nav-link[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-
   /* Hero */
-  .hero-band {
-    margin-top: 20px;
-  }
-
   .hero {
     position: relative;
     isolation: isolate;
@@ -225,15 +53,11 @@
   }
 
   .hero--runway {
-    min-height: clamp(400px, 40vw, 550px);
-    --pos: 74% 56%;
-    --veil: linear-gradient(90deg, rgba(6, 22, 29, 0.94), rgba(6, 22, 29, 0.80) 43%, rgba(6, 22, 29, 0.16) 72%, rgba(6, 22, 29, 0.04));
+    min-height: 422px;
   }
 
   .hero--study {
-    min-height: clamp(350px, 34vw, 495px);
-    --pos: 76% 48%;
-    --veil: linear-gradient(90deg, rgba(5, 17, 25, 0.96), rgba(5, 17, 25, 0.82) 43%, rgba(5, 17, 25, 0.21) 75%, rgba(5, 17, 25, 0.10));
+    min-height: 362px;
   }
 
   .hero__art,
@@ -246,131 +70,118 @@
 
   .hero__art {
     object-fit: cover;
-    object-position: var(--pos);
     z-index: -2;
   }
 
-  .hero::before {
+  .hero--runway .hero__art {
+    object-position: 50% 62%;
+  }
+
+  .hero--study .hero__art {
+    object-position: 50% 40%;
+  }
+
+  .hero--runway::before,
+  .hero--study::before {
     content: "";
-    background: var(--veil);
+    background: linear-gradient(90deg, #0b262de8, #102b32ba 30%, #102b3224 60%, transparent 78%);
     z-index: -1;
     pointer-events: none;
   }
 
   .hero__copy {
-    width: 45%;
-    padding: clamp(24px, 3vw, 48px) 0 clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px);
+    padding: 48px 52px;
+    max-width: 680px;
   }
 
-  .kicker {
-    display: inline-block;
+  .hero--study .hero__copy {
+    padding: 40px 52px;
+  }
+
+  .hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-mono, ui-monospace, Menlo, monospace);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 12px;
+    color: #ACE8D8;
+    margin-bottom: 14px;
   }
 
-  .hero .kicker {
-    color: #FFA487;
+  .hero__kicker::before {
+    content: "";
+    width: 24px;
+    height: 1.5px;
+    background: #ACE8D8;
   }
 
   .hero h1 {
     margin: 0;
     font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
     font-weight: 600;
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
-    line-height: 1.03;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+    font-size: clamp(2.5rem, 5.35vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.032em;
     color: #FFFFFF;
   }
 
-  .hero h1 .cjk {
-    letter-spacing: 0;
-    font-family: "Songti TC", "Noto Serif TC", serif;
-    font-weight: 600;
+  .hero--study h1 {
+    font-size: clamp(2.4rem, 4.8vw, 4.25rem);
   }
 
   .hero__standfirst {
-    margin: 14px 0 0;
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
-    line-height: 1.45;
-    color: rgba(244, 240, 230, 0.92);
-    max-width: 38ch;
+    margin: 16px 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.48;
+    color: rgba(244, 240, 230, 0.94);
+    max-width: 480px;
   }
 
-  .hero__jump {
+  .hero--study .hero__standfirst {
+    max-width: 550px;
+  }
+
+  .hero__btn {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: 44px;
-    margin-top: 14px;
-    color: #79DBCB;
-    font-size: 0.875rem;
+    margin-top: 22px;
+    padding: 10px 18px;
+    background: #FFFFFF;
+    color: #10282E;
+    text-decoration: none;
     font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: 5px;
+    transition: background 140ms ease-out;
+  }
+
+  .hero__btn:hover {
+    background: #ACE8D8;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
   }
 
-  .hero__jump:hover {
-    color: #FFFFFF;
-  }
-
-  .hero__caption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 16px;
-    padding: 10px 16px;
-    background: var(--art-wash);
-    color: var(--art-caption);
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    border-bottom: 1px solid var(--art-rule);
-  }
-
-  .concept-tag {
-    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--art-copper);
-    margin-right: 8px;
-  }
-
-  .intro-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding: 20px 0 24px;
-    border-bottom: 1px solid var(--art-rule);
-  }
-
-  .intro-copy {
-    margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.56;
-    color: var(--art-ink);
-    max-width: 78ch;
-  }
-
-  .intro-meta {
-    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  .hero__badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 5px 12px;
+    background: #10282EE8;
+    color: rgba(244, 240, 230, 0.92);
     font-size: 0.78rem;
-    color: var(--art-caption);
-    white-space: nowrap;
+    font-weight: 500;
+    border-radius: 3px;
   }
 
   /* Notice */
   .notice {
     display: none;
-    margin: 20px 0 0;
+    margin: 16px 0 0;
     padding: 12px 16px;
     border-left: 3px solid var(--art-copper);
     background: var(--art-wash);
@@ -388,31 +199,20 @@
   }
 
   /* Section chrome */
-  .feature-section {
-    margin-top: 56px;
-    scroll-margin-block-start: 16px;
-  }
-
-  .feature-section--closing {
-    margin-top: 72px;
-  }
-
-  .section-head {
-    border-top: 2px solid var(--art-ink);
-    padding-top: 14px;
-    margin-bottom: 24px;
-  }
-
-  .section-head--copper {
-    border-top-color: var(--art-copper);
+  .section-head--split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 20px;
   }
 
   .section-folio {
     display: block;
     font-family: var(--font-mono, ui-monospace, Menlo, monospace);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--art-copper);
     font-variant-numeric: tabular-nums;
@@ -423,127 +223,111 @@
     margin: 0;
     font-family: "Source Serif 4", Georgia, "Songti TC", "Noto Serif TC", serif;
     font-weight: 600;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
     line-height: 1.12;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--art-ink);
   }
 
   .section-lead {
     margin: 10px 0 0;
     font-size: 0.9375rem;
+    line-height: 1.5;
     color: var(--art-caption);
-    max-width: 76ch;
+    max-width: 78ch;
   }
 
-  /* Filter bar */
+  /* Underline tabs */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 20px;
-    margin-bottom: 20px;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--art-rule);
+    margin-bottom: 14px;
   }
 
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px 20px;
   }
 
   .filter-btn {
+    position: relative;
     appearance: none;
     min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--art-rule);
-    background: var(--art-sheet);
-    color: var(--art-sheet-ink);
-    border-radius: var(--art-radius);
+    padding: 8px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--art-caption);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    transition: color 140ms ease-out;
+  }
+
+  .filter-btn .cnt {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+    margin-left: 3px;
+  }
+
+  .filter-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--art-action);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 160ms ease-out;
   }
 
   .filter-btn:hover {
-    background: var(--art-hover);
-    color: var(--art-hover-ink);
-    border-color: var(--art-action);
-  }
-
-  .filter-btn[aria-pressed="true"] {
-    background: var(--art-action);
-    color: var(--art-action-ink);
-    border-color: var(--art-action);
-    font-weight: 600;
-  }
-
-  .filter-status {
-    font-size: 0.875rem;
-    color: var(--art-caption);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Plates */
-  .plate {
-    margin: 0;
-    background: var(--art-sheet);
-    color: var(--art-sheet-ink);
-    border: 1px solid var(--art-rule);
-  }
-
-  .plate::before {
-    content: none;
-  }
-
-  .plate img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  .plate--section img {
-    object-fit: contain;
-    background: #F7F4EC;
-  }
-
-  .plate figcaption {
-    padding: 12px 16px;
-    font-size: 0.875rem;
-    line-height: 1.48;
-    color: var(--art-caption);
-    border-top: 1px solid var(--art-rule);
-  }
-
-  .plate figcaption strong {
-    color: var(--art-sheet-ink);
-  }
-
-  .plate-action {
-    display: inline-block;
-    margin-top: 6px;
-    color: var(--art-action);
-    font-weight: 600;
-    font-size: 0.8125rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .plate-action:hover {
     color: var(--art-ink);
   }
 
-  /* YouTube player contract */
+  .filter-btn[aria-pressed="true"] {
+    color: var(--art-ink);
+    font-weight: 700;
+  }
+
+  .filter-btn[aria-pressed="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .filter-status {
+    font-size: 0.8125rem;
+    color: var(--art-caption);
+    font-variant-numeric: tabular-nums;
+    padding-bottom: 6px;
+  }
+
+  .text-link {
+    color: var(--art-action);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 140ms ease-out, color 140ms ease-out;
+  }
+
+  .text-link:hover {
+    color: var(--art-ink);
+    border-bottom-color: currentColor;
+  }
+
   .player-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #000000;
     border: 1px solid var(--art-rule);
+    border-radius: 3px;
     overflow: hidden;
   }
 
@@ -559,93 +343,74 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 4px;
     min-height: 44px;
-    padding: 6px 12px;
+    padding: 4px 2px;
     text-decoration: none;
     font-size: 0.8125rem;
     font-weight: 600;
-    border-radius: max(0px, calc(var(--art-radius) - 2px));
-    background: var(--art-secondary);
-    color: var(--art-secondary-ink);
-    border: 1px solid var(--art-rule);
-    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    color: var(--art-action);
   }
 
   .yt-link:hover {
-    background: var(--art-hover);
-    color: var(--art-hover-ink);
-    border-color: var(--art-action);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .text-link {
-    color: var(--art-action);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .text-link:hover {
     color: var(--art-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 959px) {
-    .hero {
-      min-height: 0;
-    }
-    .hero__art {
-      position: static;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      z-index: auto;
-    }
-    .hero::before {
-      content: none;
-    }
-    .hero__copy {
-      width: 100%;
-      padding: 24px 20px;
-    }
+    .hero { min-height: 0; }
+    .hero__art { position: static; aspect-ratio: 16 / 9; height: auto; z-index: auto; }
+    .hero--runway .hero__art { object-position: 74% 56%; }
+    .hero::before { content: none; }
+    .hero__copy, .hero--study .hero__copy { padding: 24px 20px; max-width: none; }
+    .hero__badge { position: static; display: block; border-radius: 0; padding: 8px 20px; }
   }
 
-  @media (max-width: 759px) {
-    .feature-section {
-      margin-top: 40px;
-    }
-    .feature-section--closing {
-      margin-top: 48px;
-    }
-    .nav-dash {
-      display: none;
-    }
+  /* Attached dark utility strip beneath hero */
+  .hero-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 16px 24px;
+    background: #17373B;
+    color: #F4F0E6;
+    font-size: 0.9375rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+  .hero-strip__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  @media (forced-colors: active) {
-    .filter-btn[aria-pressed="true"],
-    .tab-btn[aria-pressed="true"] {
-      border: 2px solid Highlight;
-      text-decoration: underline;
-    }
-    .nav-link[aria-current="page"] {
-      text-decoration: underline;
-    }
+  .hero-strip__meta {
+    color: rgba(244, 240, 230, 0.78);
   }
 
-  /* Five-mode comparison matrix */
+  .hero-strip__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #ACE8D8;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hero-strip__cta:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Dark-header 5-mode table */
   .matrix-wrap {
     overflow-x: auto;
-    border-top: 1px solid var(--art-ink);
-    border-bottom: 1px solid var(--art-rule);
+    border: 1px solid var(--art-rule);
+    border-radius: 4px;
     background: var(--art-sheet);
   }
 
@@ -653,42 +418,47 @@
     width: 100%;
     min-width: 680px;
     border-collapse: collapse;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.48;
   }
 
   .mode-table caption {
+    caption-side: bottom;
     text-align: left;
     padding: 10px 14px;
     font-size: 0.8125rem;
     color: var(--art-caption);
-    background: var(--art-wash);
-    border-bottom: 1px solid var(--art-rule);
-  }
-
-  .mode-table th,
-  .mode-table td {
-    text-align: left;
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--art-rule);
-    vertical-align: top;
+    background: var(--art-paper);
+    border-top: 1px solid var(--art-rule);
   }
 
   .mode-table thead th {
-    background: var(--art-wash);
-    font-size: 0.75rem;
+    background: #182D33;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--art-caption);
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding: 14px;
+    text-align: left;
+  }
+
+  .mode-table col.m-mode { width: 18%; }
+  .mode-table col.m-surf { width: 27%; }
+  .mode-table col.m-row  { width: 21%; }
+  .mode-table col.m-q    { width: 34%; }
+
+  .mode-table tbody th,
+  .mode-table tbody td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--art-rule);
+    text-align: left;
+    vertical-align: middle;
   }
 
   .mode-table tbody th {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--art-sheet-ink);
-    white-space: nowrap;
   }
 
   .mode-table tbody tr:last-child th,
@@ -696,186 +466,159 @@
     border-bottom: 0;
   }
 
-  .mode-table tbody tr.is-art th {
-    border-left: 3px solid var(--art-copper);
-  }
-
   .mode-table tbody tr.is-art {
-    background: var(--art-wash);
+    background: var(--art-chart-wash);
   }
 
-  .mobile-modes {
-    display: none;
+  .mode-table tbody tr.is-art th {
+    border-left: 4px solid var(--art-action);
+    color: var(--art-action);
   }
 
+  .mode-table tbody tr.is-art td {
+    color: var(--art-ink);
+    font-weight: 500;
+  }
+
+  .mobile-modes { display: none; }
   .mobile-mode-card {
     background: var(--art-sheet);
     border: 1px solid var(--art-rule);
+    border-radius: 5px;
     padding: 16px;
     margin-bottom: 12px;
   }
-
   .mobile-mode-card.is-art {
-    border-left: 3px solid var(--art-copper);
-    background: var(--art-wash);
+    border-left: 4px solid var(--art-action);
+    background: var(--art-chart-wash);
   }
-
   .mobile-mode-card h3 {
     margin: 0 0 10px;
     font-family: "Source Serif 4", Georgia, serif;
-    font-size: 1.125rem;
+    font-size: 1.15rem;
     font-weight: 600;
   }
-
-  .mobile-mode-card dl {
-    margin: 0;
-    display: grid;
-    gap: 8px;
-  }
-
-  .mobile-mode-card dt {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--art-caption);
-  }
-
-  .mobile-mode-card dd {
-    margin: 2px 0 0;
-    font-size: 0.875rem;
-    color: var(--art-ink);
-  }
+  .mobile-mode-card dl { margin: 0; display: grid; gap: 8px; }
+  .mobile-mode-card dt { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--art-caption); }
+  .mobile-mode-card dd { margin: 2px 0 0; font-size: 0.875rem; color: var(--art-ink); }
 
   @media (max-width: 759px) {
-    .matrix-wrap {
-      display: none;
-    }
-    .mobile-modes {
-      display: block;
-    }
+    .matrix-wrap { display: none; }
+    .mobile-modes { display: block; }
   }
 
-  /* Four themes strip */
+  /* 4 Question-led Reading Paths */
   .themes-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: var(--art-sheet);
-    border: 1px solid var(--art-rule);
-  }
-
-  @media (max-width: 1099px) {
-    .themes-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 759px) {
-    .themes-strip {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    background: var(--art-theme-wash);
+    border-top: 1px solid var(--art-rule);
+    border-bottom: 1px solid var(--art-rule);
   }
 
   .theme-cell {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px;
+    gap: 12px;
+    padding: 24px;
     border-right: 1px solid var(--art-rule);
-    border-bottom: 1px solid var(--art-rule);
   }
 
-  .theme-cell:last-child {
-    border-right: 0;
+  .theme-cell:last-child { border-right: 0; }
+
+  @media (max-width: 1099px) {
+    .theme-cell { border-bottom: 1px solid var(--art-rule); }
   }
 
   .theme-folio {
     font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.75rem;
     font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
     color: var(--art-copper);
-    font-variant-numeric: tabular-nums;
   }
 
   .theme-cell h3 {
     margin: 0;
     font-family: "Source Serif 4", Georgia, serif;
-    font-size: 1.1875rem;
-    line-height: 1.26;
+    font-size: 1.4375rem;
+    line-height: 1.22;
     font-weight: 600;
-    color: var(--art-sheet-ink);
-  }
-
-  .theme-cell p {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: var(--art-caption);
+    color: var(--art-ink);
   }
 
   .theme-action {
-    margin-top: auto;
-    padding-top: 8px;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--art-action);
+    text-decoration: none;
+  }
+
+  .theme-action:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .theme-action:hover {
-    color: var(--art-ink);
+  .theme-note {
+    margin-top: auto;
+    font-size: 0.8125rem;
+    color: var(--art-caption);
   }
 
-  /* Video library grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+  .theme-note summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--art-caption);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
   }
 
-  @media (max-width: 1099px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
+  .theme-note p {
+    margin: 6px 0 0;
+    line-height: 1.48;
   }
 
-  @media (max-width: 759px) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
+  /* Aligned library header + filters */
+  .library-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    border-bottom: 1px solid var(--art-rule);
+    padding-bottom: 6px;
+    margin-bottom: 22px;
   }
 
+  .library-head h2 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .library-head .filters {
+    border-bottom: 0;
+    margin-bottom: -7px;
+  }
+
+  /* Video cards */
   .card {
     display: flex;
     flex-direction: column;
-    background: var(--art-sheet);
-    color: var(--art-sheet-ink);
-    border: 1px solid var(--art-rule);
-    border-top: 3px solid var(--art-ink);
-    padding: 20px;
     gap: 12px;
+    border-top: 3px solid var(--art-ink);
     scroll-margin-block-start: 16px;
   }
 
   .card.cat-critique { border-top-color: var(--tag-crit-fg); }
   .card.cat-hk { border-top-color: var(--tag-hk-fg); }
   .card.cat-tech { border-top-color: var(--tag-tech-fg); }
-
-  .card.hidden {
-    display: none;
-  }
-
-  @media (max-width: 759px) {
-    .card {
-      padding: 16px;
-    }
-  }
+  .card.hidden { display: none; }
 
   .card-meta-top {
     display: flex;
@@ -919,11 +662,6 @@
     overflow-wrap: anywhere;
   }
 
-  .vid-heading:focus {
-    outline: 3px solid var(--art-action);
-    outline-offset: 4px;
-  }
-
   .listen-label {
     font-size: 0.72rem;
     font-weight: 600;
@@ -936,7 +674,7 @@
   .takeaway {
     margin: 0;
     font-size: 0.875rem;
-    line-height: 1.52;
+    line-height: 1.5;
     color: var(--art-caption);
   }
 
@@ -954,12 +692,11 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--art-sheet-ink);
-    min-width: 0;
   }
 
   .return-band {
-    margin-top: 56px;
-    padding-top: 24px;
+    margin-top: 50px;
+    padding-top: 22px;
     border-top: 2px solid var(--art-ink);
     display: flex;
     flex-wrap: wrap;
@@ -972,7 +709,6 @@
     margin: 0;
     font-size: 0.9375rem;
     color: var(--art-caption);
-    max-width: 56ch;
   }
 
   .closing-cta {
@@ -985,214 +721,237 @@
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9375rem;
-    border-radius: var(--art-radius);
+    border-radius: 5px;
   }
 
-  .closing-cta:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+  .closing-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>
+<link rel="stylesheet" href="assets/dossier.css" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="container">
-  <div class="masthead">
-    <a class="wordmark js-home-link" href="./">CRRC ART <span class="wordmark-cjk" lang="zh-Hant">智軌</span></a>
-    <nav class="top-nav" aria-label="Pages">
-      <a class="nav-link js-home-link" href="./">Deployments &amp; Scorecard</a>
-      <span class="nav-dash" aria-hidden="true"></span>
-      <a class="nav-link" href="deep-dives.html" aria-current="page">Deep Dives &amp; Analysis</a>
-      <span class="nav-dash" aria-hidden="true"></span>
-      <a class="nav-link js-3d-link" href="3d/">Kai Tak 3D Model</a>
+<header class="art-nav">
+  <div class="art-nav__inner">
+    <a class="art-nav__brand js-home-link" href="./" aria-label="CRRC ART 智軌 — Deployments &amp; Scorecard">
+      <svg class="art-nav__mark" width="36" height="44" viewBox="0 0 39 47" fill="none" aria-hidden="true"><rect x="5" y="4" width="29" height="31" rx="8" fill="currentColor"/><rect x="9.5" y="9.5" width="20" height="12.5" rx="3.5" fill="var(--art-paper)"/><circle cx="12.5" cy="28" r="2.2" fill="var(--art-paper)"/><circle cx="26.5" cy="28" r="2.2" fill="var(--art-paper)"/><rect x="16.5" y="27" width="6" height="2" rx="1" fill="var(--art-paper)" opacity="0.7"/><path d="M12.5 38.5L9.5 44.5M26.5 38.5L29.5 44.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.5 3"/></svg>
+      <span class="art-nav__word">
+        <span class="art-nav__latin">CRRC ART</span>
+        <span class="art-nav__bar" aria-hidden="true"></span>
+        <span class="art-nav__cjk" lang="zh-Hant">智軌</span>
+      </span>
+    </a>
+    <nav class="art-nav__links" aria-label="Site pages">
+      <a class="art-nav__link js-home-link" href="./" aria-label="Deployments &amp; Scorecard">
+        <svg class="nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="art-nav__full">Deployments</span><span class="art-nav__short">Cities</span>
+      </a>
+      <a class="art-nav__link" href="deep-dives.html" aria-current="page" aria-label="Deep Dives &amp; Analysis">
+        <svg class="nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg><span class="art-nav__full">Deep Dives</span><span class="art-nav__short">Analysis</span>
+      </a>
+      <a class="art-nav__link art-nav__link--3d js-3d-link" href="3d/" aria-label="Kai Tak 3D Model">
+        <svg class="nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4L12 2.8z"/><path d="M12 21.2V12M20.2 7.4 12 12 3.8 7.4"/></svg><span class="art-nav__full">Kai Tak 3D</span><span class="art-nav__short">3D model</span>
+      </a>
     </nav>
   </div>
+</header>
 
+<div class="container art-page">
   <main id="main">
-    <div class="hero-band">
+    <section aria-label="Deep Dives masthead">
       <header class="hero hero--study">
         <img
           class="hero__art"
           src="assets/kai-tak-underdeck.webp"
           srcset="assets/kai-tak-underdeck-960.webp 960w, assets/kai-tak-underdeck-1600.webp 1600w, assets/kai-tak-underdeck.webp 2400w"
-          sizes="(max-width: 1320px) 100vw, 1320px"
+          sizes="(max-width: 1312px) 100vw, 1312px"
           width="2400"
           height="900"
           fetchpriority="high"
           decoding="async"
           alt="At blue hour a pedestrian looks up at a trackless tram crossing a concrete deck above the waterfront." />
         <div class="hero__copy">
-          <span class="kicker">02 / CRRC ART <span lang="zh-Hant">智軌</span></span>
-          <h1>Deep Dives &amp; Analysis</h1>
-          <p class="hero__standfirst">How much depends on the vehicle, and how much on the street?</p>
-          <a class="hero__jump" href="#library">Jump to video library ↓</a>
+          <span class="hero__kicker">Analysis · Engineering and policy</span>
+          <h1>Deep Dives</h1>
+          <p class="hero__standfirst">How much depends on the vehicle, and how much on the street? Compare five transit modes and explore the Kai Tak debate.</p>
+          <a class="hero__btn" href="#library">Browse 9 videos ↓</a>
         </div>
+        <div class="hero__badge">Kai Tak, Hong Kong · Concept illustration</div>
       </header>
-      <div class="hero__caption">
-        <span><span class="concept-tag">Concept illustration</span> Kai Tak · A study of the proposed elevated corridor.</span>
-        <span>Not an official engineering alignment.</span>
+      <div class="hero-strip">
+        <span class="hero-strip__left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
+          <strong>9 analytical videos</strong> <span class="hero-strip__meta">· English and Cantonese</span>
+        </span>
+        <a class="hero-strip__cta js-3d-link" href="3d/"><svg class="nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4L12 2.8z"/><path d="M12 21.2V12M20.2 7.4 12 12 3.8 7.4"/></svg> Explore the alignment in 3D →</a>
       </div>
-      <div class="intro-bar">
-        <p class="intro-copy">
-          Engineering critiques, Hong Kong / Kai Tak policy &amp; tender breakdowns, and industry hardware walkthroughs examining whether trackless trams deliver on their promise.
-        </p>
-        <span class="intro-meta">9 analytical videos · EN &amp; Cantonese</span>
-      </div>
-    </div>
+    </section>
 
     <div id="fileNotice" class="notice">
-      <strong>Local file tip:</strong> Some browsers restrict YouTube embeds when opened directly via <code>file://</code> (Error 153). Click <strong>YouTube ↗</strong> on any card or serve locally with <code>python3 -m http.server</code>.
+      <strong>Local file tip:</strong> Opening via <code>file://</code> restricts some YouTube embeds (Error 153) and blocks ES modules/tiles in the 3D viewer. Serve locally with <code>python3 -m http.server</code> or click <strong>YouTube ↗</strong>.
     </div>
 
     <section class="feature-section" id="modes" aria-labelledby="modes-heading">
-      <div class="section-head">
-        <span class="section-folio">01 · Five-mode comparison</span>
-        <h2 id="modes-heading">What has to be built?</h2>
-        <p class="section-lead">
-          Qualitative editorial context comparing the infrastructure each transit mode asks a city to build and maintain.
-        </p>
+      <div class="section-head section-head--split">
+        <div>
+          <span class="section-folio">01 / Mode comparison</span>
+          <h2 id="modes-heading">What has to be built?</h2>
+        </div>
+        <a class="text-link js-home-link" href="./#kai-tak">How ART works ↗</a>
       </div>
 
-      <div class="matrix-wrap" tabindex="0" aria-label="Five-mode transit comparison table">
+      <div class="matrix-wrap" tabindex="0">
         <table class="mode-table">
           <caption>Typical configurations vary by corridor. Streetcar and light rail overlap. Priority, frequency and station design change outcomes.</caption>
+          <colgroup>
+            <col class="m-mode" /><col class="m-surf" /><col class="m-row" /><col class="m-q" />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">Mode</th>
-              <th scope="col">Running surface and guidance</th>
+              <th scope="col">Running surface</th>
               <th scope="col">Typical right of way</th>
               <th scope="col">Question for the city</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">BRT · Bus rapid transit</th>
+              <th scope="row">BRT</th>
               <td>Steered buses on pavement</td>
-              <td>Dedicated bus lanes or busway</td>
-              <td>Can the corridor protect buses from delays at junctions?</td>
+              <td>Bus lanes or busway</td>
+              <td>Can buses avoid delays at junctions?</td>
             </tr>
             <tr class="is-art">
               <th scope="row"><a class="text-link js-home-link" href="./#kai-tak">ART · Trackless tram</a></th>
-              <td>Rubber tyres following painted guidance</td>
-              <td>Marked street lane or separate paved deck</td>
-              <td>What pavement maintenance and supplier support will the fleet need?</td>
+              <td>Rubber tyres on painted paths</td>
+              <td>Street lane or paved deck</td>
+              <td>Who maintains the pavement and the fleet?</td>
             </tr>
             <tr>
               <th scope="row">Streetcar</th>
               <td>Steel wheels on embedded rails</td>
-              <td>Often shares the street</td>
-              <td>Can intersections and kerb access accommodate fixed tracks?</td>
+              <td>Often shared with traffic</td>
+              <td>Can intersections fit fixed tracks?</td>
             </tr>
             <tr>
-              <th scope="row">LRT · Light rail transit</th>
+              <th scope="row">LRT · Light rail</th>
               <td>Steel wheels on rails</td>
-              <td>Often reserved, with some crossings</td>
-              <td>Where can a continuous alignment and stations fit?</td>
+              <td>Often reserved, some crossings</td>
+              <td>Where can continuous tracks and stations fit?</td>
             </tr>
             <tr>
               <th scope="row">Monorail</th>
-              <td>Vehicle supported by or suspended from a beam</td>
-              <td>Separate guideway, often elevated</td>
-              <td>How will stations, switches and evacuation fit the structures?</td>
+              <td>Guided along a concrete beam</td>
+              <td>Separate elevated guideway</td>
+              <td>How will stations, switches and evacuation fit?</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="mobile-modes" aria-label="Five-mode transit comparison list">
+      <div class="mobile-modes" aria-label="Five-mode comparison list">
         <div class="mobile-mode-card">
           <h3>BRT · Bus rapid transit</h3>
           <dl>
-            <div><dt>Running surface &amp; guidance</dt><dd>Steered buses on pavement</dd></div>
-            <div><dt>Typical right of way</dt><dd>Dedicated bus lanes or busway</dd></div>
-            <div><dt>Question for the city</dt><dd>Can the corridor protect buses from delays at junctions?</dd></div>
+            <div><dt>Running surface</dt><dd>Steered buses on pavement</dd></div>
+            <div><dt>Typical right of way</dt><dd>Bus lanes or busway</dd></div>
+            <div><dt>Question for the city</dt><dd>Can buses avoid delays at junctions?</dd></div>
           </dl>
         </div>
         <div class="mobile-mode-card is-art">
           <h3><a class="text-link js-home-link" href="./#kai-tak">ART · Trackless tram</a></h3>
           <dl>
-            <div><dt>Running surface &amp; guidance</dt><dd>Rubber tyres following painted guidance</dd></div>
-            <div><dt>Typical right of way</dt><dd>Marked street lane or separate paved deck</dd></div>
-            <div><dt>Question for the city</dt><dd>What pavement maintenance and supplier support will the fleet need?</dd></div>
+            <div><dt>Running surface</dt><dd>Rubber tyres on painted paths</dd></div>
+            <div><dt>Typical right of way</dt><dd>Street lane or paved deck</dd></div>
+            <div><dt>Question for the city</dt><dd>Who maintains the pavement and the fleet?</dd></div>
           </dl>
         </div>
         <div class="mobile-mode-card">
           <h3>Streetcar</h3>
           <dl>
-            <div><dt>Running surface &amp; guidance</dt><dd>Steel wheels on embedded rails</dd></div>
-            <div><dt>Typical right of way</dt><dd>Often shares the street</dd></div>
-            <div><dt>Question for the city</dt><dd>Can intersections and kerb access accommodate fixed tracks?</dd></div>
+            <div><dt>Running surface</dt><dd>Steel wheels on embedded rails</dd></div>
+            <div><dt>Typical right of way</dt><dd>Often shared with traffic</dd></div>
+            <div><dt>Question for the city</dt><dd>Can intersections fit fixed tracks?</dd></div>
           </dl>
         </div>
         <div class="mobile-mode-card">
-          <h3>LRT · Light rail transit</h3>
+          <h3>LRT · Light rail</h3>
           <dl>
-            <div><dt>Running surface &amp; guidance</dt><dd>Steel wheels on rails</dd></div>
-            <div><dt>Typical right of way</dt><dd>Often reserved, with some crossings</dd></div>
-            <div><dt>Question for the city</dt><dd>Where can a continuous alignment and stations fit?</dd></div>
+            <div><dt>Running surface</dt><dd>Steel wheels on rails</dd></div>
+            <div><dt>Typical right of way</dt><dd>Often reserved, some crossings</dd></div>
+            <div><dt>Question for the city</dt><dd>Where can continuous tracks and stations fit?</dd></div>
           </dl>
         </div>
         <div class="mobile-mode-card">
           <h3>Monorail</h3>
           <dl>
-            <div><dt>Running surface &amp; guidance</dt><dd>Vehicle supported by or suspended from a beam</dd></div>
-            <div><dt>Typical right of way</dt><dd>Separate guideway, often elevated</dd></div>
-            <div><dt>Question for the city</dt><dd>How will stations, switches and evacuation fit the structures?</dd></div>
+            <div><dt>Running surface</dt><dd>Guided along a concrete beam</dd></div>
+            <div><dt>Typical right of way</dt><dd>Separate elevated guideway</dd></div>
+            <div><dt>Question for the city</dt><dd>How will stations, switches and evacuation fit?</dd></div>
           </dl>
         </div>
       </div>
     </section>
 
     <section class="feature-section" id="themes" aria-labelledby="themes-heading">
-      <div class="section-head">
-        <span class="section-folio">02 · Four ways to read the evidence</span>
-        <h2 id="themes-heading">Recurring arguments across the videos</h2>
-        <p class="section-lead">
-          Four core arguments raised across transit critiques, field reviews, and Hong Kong policy discussions. Follow any reading path directly into the library below.
-        </p>
+      <div class="section-head section-head--split">
+        <div>
+          <span class="section-folio">02 / Reading paths</span>
+          <h2 id="themes-heading">Four questions for the evidence</h2>
+        </div>
+        <a class="text-link" href="#library">All videos ↓</a>
       </div>
+
       <div class="themes-strip">
         <div class="theme-cell">
-          <span class="theme-folio">01</span>
-          <h3>1. "Gadgetbahn" vs. Open BRT</h3>
-          <p>Critics argue ART is an optically guided bi-articulated e-bus with proprietary vendor lock-in, whereas standard BRT achieves similar capacity cheaper.</p>
-          <a class="theme-action js-theme-jump" href="?category=critique#library" data-cat="critique" data-target="library">Watch the engineering critiques →</a>
+          <span class="theme-folio">01 / Competition</span>
+          <h3>What does ART offer over open BRT?</h3>
+          <a class="theme-action js-theme-jump" href="?category=critique#library" data-cat="critique" data-target="library">Watch the critiques →</a>
+          <details class="theme-note">
+            <summary>Argument summary</summary>
+            <p><strong>1. "Gadgetbahn" vs. Open BRT:</strong> Critics argue ART is an optically guided bi-articulated e-bus with proprietary vendor lock-in, whereas standard BRT achieves similar capacity cheaper.</p>
+          </details>
         </div>
         <div class="theme-cell">
-          <span class="theme-folio">02</span>
-          <h3>2. Pavement Rutting &amp; 12–15 Yr Life</h3>
-          <p>Exact wheel-path tracking concentrates heavy loads on asphalt/concrete, while automotive suspension &amp; batteries wear out 2–3× faster than steel rail.</p>
-          <a class="theme-action js-theme-jump" href="?category=critique#video-RjKG0Lw1uFc" data-cat="critique" data-target="video-RjKG0Lw1uFc">Examine the rutting argument →</a>
+          <span class="theme-folio">02 / Maintenance</span>
+          <h3>How fast do wheel paths wear out?</h3>
+          <a class="theme-action js-theme-jump" href="?category=critique#video-RjKG0Lw1uFc" data-cat="critique" data-target="video-RjKG0Lw1uFc">Examine rutting →</a>
+          <details class="theme-note">
+            <summary>Argument summary</summary>
+            <p><strong>2. Pavement Rutting &amp; 12–15 Yr Life:</strong> Exact wheel-path tracking concentrates heavy loads on asphalt/concrete, while automotive suspension &amp; batteries wear out 2–3× faster than steel rail.</p>
+          </details>
         </div>
         <div class="theme-cell">
-          <span class="theme-folio">03</span>
-          <h3>3. Right-of-Way Is Everything</h3>
-          <p>Street-level ART stuck at red lights underperforms (Zhuzhou/Xi’an); dedicated corridors &amp; signal priority (Yibin) or elevated viaducts (Kai Tak) make or break it.</p>
-          <a class="theme-action js-theme-jump" href="?category=critique#video-pBmmSkOsqmk" data-cat="critique" data-target="video-pBmmSkOsqmk">Ride the Yibin corridor →</a>
+          <span class="theme-folio">03 / Right of way</span>
+          <h3>What changes with a dedicated lane?</h3>
+          <a class="theme-action js-theme-jump" href="?category=critique#video-pBmmSkOsqmk" data-cat="critique" data-target="video-pBmmSkOsqmk">Ride in Yibin →</a>
+          <details class="theme-note">
+            <summary>Argument summary</summary>
+            <p><strong>3. Right-of-Way Is Everything:</strong> Street-level ART stuck at red lights underperforms (Zhuzhou/Xi’an); dedicated corridors &amp; signal priority (Yibin) or elevated viaducts (Kai Tak) make or break it.</p>
+          </details>
         </div>
         <div class="theme-cell">
-          <span class="theme-folio">04</span>
-          <h3>4. Hong Kong’s Kai Tak Trade-Off</h3>
-          <p>SHKP + KMB’s HK$3.3B TOD deal breaks MTR’s monopoly and gets built by 2031—using a flat viaduct that can still be converted to e-BRT decades later.</p>
-          <a class="theme-action js-theme-jump" href="?category=hk#library" data-cat="hk" data-target="library">See four Kai Tak analyses →</a>
+          <span class="theme-folio">04 / Hong Kong</span>
+          <h3>Who pays for the Kai Tak viaduct?</h3>
+          <a class="theme-action js-theme-jump" href="?category=hk#library" data-cat="hk" data-target="library">See the debate →</a>
+          <details class="theme-note">
+            <summary>Argument summary</summary>
+            <p><strong>4. Hong Kong’s Kai Tak Trade-Off:</strong> SHKP + KMB’s HK$3.3B TOD deal breaks MTR’s monopoly and gets built by 2031—using a flat viaduct that can still be converted to e-BRT decades later.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="feature-section" id="library" aria-labelledby="library-heading">
-      <div class="section-head">
-        <span class="section-folio">03 · Analytical video library</span>
-        <h2 id="library-heading" tabindex="-1">Nine videos, three angles</h2>
-      </div>
-
-      <div class="filter-bar">
-        <div class="filters" role="group" aria-label="Filter deep dives">
-          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (9)</button>
-          <button class="filter-btn" type="button" data-filter="critique" aria-pressed="false">Engineering &amp; Critiques (3)</button>
-          <button class="filter-btn" type="button" data-filter="hk" aria-pressed="false">Hong Kong &amp; Kai Tak (4)</button>
-          <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false">Industry &amp; Hardware (2)</button>
+      <div class="library-head">
+        <div>
+          <h2 id="library-heading" tabindex="-1">Video library</h2>
+          <div class="filter-status" id="libraryStatus" aria-live="polite" style="padding:4px 0 0">Showing 9 of 9 videos</div>
         </div>
-        <div class="filter-status" id="libraryStatus" aria-live="polite">Showing 9 of 9 videos</div>
+        <div class="filters" role="group" aria-label="Filter deep dives">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="cnt">9</span></button>
+          <button class="filter-btn" type="button" data-filter="critique" aria-pressed="false">Engineering &amp; critiques <span class="cnt">3</span></button>
+          <button class="filter-btn" type="button" data-filter="hk" aria-pressed="false">Hong Kong &amp; Kai Tak <span class="cnt">4</span></button>
+          <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false">Industry &amp; hardware <span class="cnt">2</span></button>
+        </div>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -1301,16 +1060,17 @@
 
   const VALID_CATS = new Set(["all", "critique", "hk", "tech"]);
 
+  function rewriteFileHref(a, dirHref, fileHref) {
+    const raw = a.getAttribute("href") || "";
+    const m = raw.match(/^([^?#]*)(.*)$/);
+    if (!m) return;
+    if (m[1] === dirHref) a.setAttribute("href", fileHref + m[2]);
+  }
+
   if (window.location.protocol === "file:") {
     document.getElementById("fileNotice").style.display = "block";
-    document.querySelectorAll(".js-home-link").forEach((a) => {
-      const href = a.getAttribute("href");
-      if (href === "./") a.setAttribute("href", "index.html");
-      else if (href.startsWith("./#")) a.setAttribute("href", "index.html" + href.slice(2));
-    });
-    document.querySelectorAll(".js-3d-link").forEach((a) => {
-      if (a.getAttribute("href") === "3d/") a.setAttribute("href", "3d/index.html");
-    });
+    document.querySelectorAll(".js-home-link").forEach((a) => rewriteFileHref(a, "./", "index.html"));
+    document.querySelectorAll(".js-3d-link").forEach((a) => rewriteFileHref(a, "3d/", "3d/index.html"));
   }
 
   function dotColor(cat) {
@@ -1319,13 +1079,8 @@
     return "var(--tag-tech-fg)";
   }
 
-  function embedUrl(id) {
-    return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-  }
-
-  function escapeAttr(str) {
-    return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  }
+  function embedUrl(id) { return `https://www.youtube-nocookie.com/embed/${id}?rel=0`; }
+  function escapeAttr(str) { return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;"); }
 
   const grid = document.getElementById("grid");
   const cardById = new Map();
@@ -1335,7 +1090,6 @@
     card.className = `card cat-${v.category}`;
     card.id = `video-${v.id}`;
     card.dataset.category = v.category;
-
     const langAttr = v.lang === "粵語" ? ' lang="yue-Hant"' : "";
 
     card.innerHTML = `
@@ -1363,22 +1117,16 @@
         </a>
       </div>
     `;
-
     cardById.set(v.id, { card, v, iframe: card.querySelector("iframe") });
     grid.appendChild(card);
   });
 
   const filterBtns = document.querySelectorAll(".filter-btn");
   const libraryStatus = document.getElementById("libraryStatus");
-  let activeCategory = "all";
 
   function applyCategory(cat, opts = {}) {
     const safeCat = VALID_CATS.has(cat) ? cat : "all";
-    activeCategory = safeCat;
-
-    filterBtns.forEach((btn) => {
-      btn.setAttribute("aria-pressed", btn.dataset.filter === safeCat ? "true" : "false");
-    });
+    filterBtns.forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.filter === safeCat ? "true" : "false"));
 
     let visibleCount = 0;
     cardById.forEach(({ card, v, iframe }) => {
@@ -1406,25 +1154,18 @@
         const url = new URL(window.location.href);
         if (safeCat === "all") url.searchParams.delete("category");
         else url.searchParams.set("category", safeCat);
-        if (opts.hash !== undefined) {
-          url.hash = opts.hash;
-        } else if (url.hash.startsWith("#video-")) {
+        if (opts.hash !== undefined) url.hash = opts.hash;
+        else if (url.hash.startsWith("#video-")) {
           const hid = url.hash.slice(7);
           const entry = cardById.get(hid);
-          if (!entry || (safeCat !== "all" && entry.v.category !== safeCat)) {
-            url.hash = "";
-          }
+          if (!entry || (safeCat !== "all" && entry.v.category !== safeCat)) url.hash = "";
         }
         history.pushState({ category: safeCat }, "", url.toString());
       } catch (_) {}
     }
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyCategory(btn.dataset.filter, { updateUrl: true });
-    });
-  });
+  filterBtns.forEach((btn) => btn.addEventListener("click", () => applyCategory(btn.dataset.filter, { updateUrl: true })));
 
   document.querySelectorAll(".js-theme-jump").forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -1445,23 +1186,15 @@
     const params = new URLSearchParams(window.location.search);
     let cat = params.get("category") || "all";
     if (!VALID_CATS.has(cat)) cat = "all";
-
     const hash = window.location.hash || "";
     if (hash.startsWith("#video-")) {
-      const vid = hash.slice(7);
-      const entry = cardById.get(vid);
-      if (entry && cat !== "all" && entry.v.category !== cat) {
-        cat = entry.v.category;
-      }
+      const entry = cardById.get(hash.slice(7));
+      if (entry && cat !== "all" && entry.v.category !== cat) cat = entry.v.category;
     }
-
     applyCategory(cat, { updateUrl: false });
-
     if (scrollToHash && hash) {
       const el = document.getElementById(hash.slice(1));
-      if (el) {
-        el.scrollIntoView({ behavior: "auto", block: "start" });
-      }
+      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
     }
   }
 
